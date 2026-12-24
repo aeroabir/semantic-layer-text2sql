@@ -22,9 +22,10 @@
 
 @article{chen2024beaver,
   title   = {{BEAVER}: An Enterprise Benchmark for Text-to-{SQL}},
-  author  = {Chen, Peter Baile and Wenz, Fabian and Zhang, Yi and Yang, Devin and Choi, Justin and Tatbul, Nesime and Cafarella, Michael and Demiralp, {\c{C}}a{\u{g}}atay and Stonebraker, Michael},
+  author  = {Chen, Peter Baile and Yang, Devin and Li, Weiyue and Wenz, Fabian and Zhang, Yi and Tatbul, Nesime and Cafarella, Michael and Demiralp, {\c{C}}a{\u{g}}atay and Stonebraker, Michael},
   journal = {arXiv preprint arXiv:2409.02038},
-  year    = {2024}
+  note    = {Version 3},
+  year    = {2026}
 }
 
 @misc{beaverleaderboard,
@@ -42,6 +43,8 @@
   journal = {Proceedings of the ACM on Management of Data (SIGMOD)},
   volume  = {3},
   number  = {1},
+  pages   = {77:1--77:26},
+  doi     = {10.1145/3709727},
   year    = {2025}
 }
 
@@ -64,6 +67,9 @@
   title     = {{RESDSQL}: Decoupling Schema Linking and Skeleton Parsing for Text-to-{SQL}},
   author    = {Li, Haoyang and Zhang, Jing and Li, Cuiping and Chen, Hong},
   booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  volume    = {37},
+  number    = {11},
+  pages     = {13067--13075},
   year      = {2023}
 }
 
@@ -73,6 +79,8 @@
   journal = {Proceedings of the ACM on Management of Data (SIGMOD)},
   volume  = {2},
   number  = {3},
+  pages   = {127:1--127:28},
+  doi     = {10.1145/3654930},
   year    = {2024}
 }
 
@@ -104,6 +112,7 @@
   title     = {{MAC-SQL}: A Multi-Agent Collaborative Framework for Text-to-{SQL}},
   author    = {Wang, Bing and Ren, Changyu and Yang, Jian and Liang, Xinnian and Bai, Jiaqi and Chai, Linzheng and Yan, Zhao and Zhang, Qian-Wen and Yin, Di and Sun, Xing and Li, Zhoujun},
   booktitle = {Proceedings of the 31st International Conference on Computational Linguistics (COLING)},
+  pages     = {540--557},
   year      = {2025}
 }
 
@@ -114,11 +123,11 @@
   year    = {2024}
 }
 
-@article{pourreza2024chasesql,
-  title   = {{CHASE-SQL}: Multi-Path Reasoning and Preference Optimized Candidate Selection in Text-to-{SQL}},
-  author  = {Pourreza, Mohammadreza and Li, Hailong and Sun, Ruoxi and Chung, Yeounoh and Talaei, Shayan and Kakkar, Gaurav Tarlok and Gan, Yu and Saberi, Amin and Ozcan, Fatma and Arik, Sercan O.},
-  journal = {arXiv preprint arXiv:2410.01943},
-  year    = {2024}
+@inproceedings{pourreza2024chasesql,
+  title     = {{CHASE-SQL}: Multi-Path Reasoning and Preference Optimized Candidate Selection in Text-to-{SQL}},
+  author    = {Pourreza, Mohammadreza and Li, Hailong and Sun, Ruoxi and Chung, Yeounoh and Talaei, Shayan and Kakkar, Gaurav Tarlok and Gan, Yu and Saberi, Amin and Ozcan, Fatma and Arik, Sercan O.},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2025}
 }
 
 @article{deng2025reforce,
@@ -228,4 +237,52 @@
   author    = {Ranaldi, Federico and Ruzzetti, Elena Sofia and Onorati, Dario and Ranaldi, Leonardo and Giannone, Cristina and Favalli, Andrea and Romagnoli, Raniero and Zanzotto, Fabio Massimo},
   booktitle = {Findings of the Association for Computational Linguistics: ACL 2024},
   year      = {2024}
+}
+
+@inproceedings{finegan2018improving,
+  title     = {Improving Text-to-{SQL} Evaluation Methodology},
+  author    = {Finegan-Dollak, Catherine and Kummerfeld, Jonathan K. and Zhang, Li and Ramanathan, Karthik and Sadasivam, Sesh and Zhang, Rui and Radev, Dragomir},
+  booktitle = {Proceedings of the 56th Annual Meeting of the Association for Computational Linguistics (ACL)},
+  pages     = {351--360},
+  doi       = {10.18653/v1/P18-1033},
+  year      = {2018}
+}
+
+@inproceedings{gan2021spidersyn,
+  title     = {Towards Robustness of Text-to-{SQL} Models against Synonym Substitution},
+  author    = {Gan, Yujian and Chen, Xinyun and Huang, Qiuping and Purver, Matthew and Woodward, John R. and Xie, Jinxia and Huang, Pengsheng},
+  booktitle = {Proceedings of the 59th Annual Meeting of the Association for Computational Linguistics (ACL)},
+  pages     = {2505--2515},
+  doi       = {10.18653/v1/2021.acl-long.195},
+  year      = {2021}
+}
+
+@inproceedings{gan2021spiderdk,
+  title     = {Exploring Underexplored Limitations of Cross-Domain Text-to-{SQL} Generalization},
+  author    = {Gan, Yujian and Chen, Xinyun and Purver, Matthew},
+  booktitle = {Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  pages     = {8926--8931},
+  doi       = {10.18653/v1/2021.emnlp-main.702},
+  year      = {2021}
+}
+
+@inproceedings{floratou2024nl2sql,
+  title     = {{NL2SQL} is a solved problem... Not!},
+  author    = {Floratou, Avrilia and Psallidas, Fotis and Zhao, Fuheng and Deep, Shaleen and Hagleither, Gunther and Tan, Wangda and Cahoon, Joyce and Alotaibi, Rana and Henkel, Jordan and Singla, Abhik and van Grootel, Alex and Chow, Brandon and Deng, Kai and Lin, Katherine and Campos, Marcos and Emani, K. Venkatesh and Pandit, Vivek and Shnayder, Victor and Wang, Wenjing and Curino, Carlo},
+  booktitle = {Conference on Innovative Data Systems Research (CIDR)},
+  year      = {2024}
+}
+
+@article{shkapenyuk2025metadata,
+  title   = {Automatic Metadata Extraction for Text-to-{SQL}},
+  author  = {Shkapenyuk, Vladislav and Srivastava, Divesh and Johnson, Theodore and Ghane, Parisa},
+  journal = {arXiv preprint arXiv:2505.19988},
+  year    = {2025}
+}
+
+@article{chung2025longcontext,
+  title   = {Is Long Context All You Need? Leveraging {LLM}'s Extended Context for {NL2SQL}},
+  author  = {Chung, Yeounoh and Kakkar, Gaurav T. and Gan, Yu and Milne, Brenton and Ozcan, Fatma},
+  journal = {arXiv preprint arXiv:2501.12372},
+  year    = {2025}
 }

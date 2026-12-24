@@ -1,0 +1,1802 @@
+[
+ {
+  "lv": "native",
+  "mod": "Banking",
+  "n": 1,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Banking",
+  "n": 2,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Banking",
+  "n": 3,
+  "rsm": false,
+  "ours": false,
+  "why": "asymmetrical tuple result size",
+  "note": "asymmetrical tuple result size"
+ },
+ {
+  "lv": "native",
+  "mod": "Banking",
+  "n": 4,
+  "rsm": false,
+  "ours": false,
+  "why": "predicted query failed with error: no such column: OCHO.WTTOTAL",
+  "note": "predicted query failed with error: ('42S22', \"[42S22] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Invalid column name 'WTTOTAL'. (207) (SQLExecDirectW); [42S22] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Invalid column name 'WTPERCENT'. (207)\")"
+ },
+ {
+  "lv": "native",
+  "mod": "Banking",
+  "n": 5,
+  "rsm": false,
+  "ours": false,
+  "why": "gold query failed with error: no such function: year",
+  "note": "asymmetrical tuple result size"
+ },
+ {
+  "lv": "native",
+  "mod": "Banking",
+  "n": 6,
+  "rsm": false,
+  "ours": false,
+  "why": "predicted query failed with error: no such column: OITR.COUNTRYCOD",
+  "note": "predicted query failed with error: ('42S22', \"[42S22] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Invalid column name 'COUNTRYCOD'. (207) (SQLExecDirectW)\")"
+ },
+ {
+  "lv": "native",
+  "mod": "Banking",
+  "n": 7,
+  "rsm": false,
+  "ours": false,
+  "why": "full tuple compare failed",
+  "note": "full tuple compare failed"
+ },
+ {
+  "lv": "native",
+  "mod": "Banking",
+  "n": 8,
+  "rsm": false,
+  "ours": false,
+  "why": "full tuple compare failed",
+  "note": "full tuple compare failed"
+ },
+ {
+  "lv": "native",
+  "mod": "Banking",
+  "n": 9,
+  "rsm": false,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare failed"
+ },
+ {
+  "lv": "native",
+  "mod": "Banking",
+  "n": 10,
+  "rsm": false,
+  "ours": false,
+  "why": "full tuple compare failed",
+  "note": "full tuple compare failed"
+ },
+ {
+  "lv": "native",
+  "mod": "Business Partners",
+  "n": 1,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Business Partners",
+  "n": 2,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Business Partners",
+  "n": 3,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Business Partners",
+  "n": 4,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Business Partners",
+  "n": 5,
+  "rsm": false,
+  "ours": false,
+  "why": "asymmetrical tuple result size",
+  "note": "asymmetrical tuple result size"
+ },
+ {
+  "lv": "native",
+  "mod": "Business Partners",
+  "n": 6,
+  "rsm": true,
+  "ours": false,
+  "why": "asymmetrical tuple result size",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Business Partners",
+  "n": 7,
+  "rsm": true,
+  "ours": false,
+  "why": "gold query failed with error: no such function: Year",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Business Partners",
+  "n": 8,
+  "rsm": false,
+  "ours": false,
+  "why": "asymmetrical tuple result size",
+  "note": "asymmetrical tuple result size"
+ },
+ {
+  "lv": "native",
+  "mod": "Business Partners",
+  "n": 9,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Business Partners",
+  "n": 10,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Finance",
+  "n": 1,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Finance",
+  "n": 2,
+  "rsm": true,
+  "ours": false,
+  "why": "gold query failed with error: no such function: year",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Finance",
+  "n": 3,
+  "rsm": false,
+  "ours": false,
+  "why": "full tuple compare failed",
+  "note": "full tuple compare failed"
+ },
+ {
+  "lv": "native",
+  "mod": "Finance",
+  "n": 4,
+  "rsm": true,
+  "ours": false,
+  "why": "asymmetrical tuple result size",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Finance",
+  "n": 5,
+  "rsm": false,
+  "ours": false,
+  "why": "asymmetrical tuple result size",
+  "note": "asymmetrical tuple result size"
+ },
+ {
+  "lv": "native",
+  "mod": "Finance",
+  "n": 6,
+  "rsm": false,
+  "ours": false,
+  "why": "gold query failed with error: near \"1\": syntax error",
+  "note": "full tuple compare failed"
+ },
+ {
+  "lv": "native",
+  "mod": "Finance",
+  "n": 7,
+  "rsm": true,
+  "ours": false,
+  "why": "gold query failed with error: no such function: year",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Finance",
+  "n": 8,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Finance",
+  "n": 9,
+  "rsm": false,
+  "ours": false,
+  "why": "asymmetrical tuple result size",
+  "note": "predicted query failed with error: ('22018', \"[22018] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Conversion failed when converting the varchar value 'f' to data type smallint. (245) (SQLExecDirectW)\")"
+ },
+ {
+  "lv": "native",
+  "mod": "Finance",
+  "n": 10,
+  "rsm": true,
+  "ours": false,
+  "why": "gold query failed with error: no such function: year",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "General",
+  "n": 1,
+  "rsm": false,
+  "ours": false,
+  "why": "gold query failed with error: no such column: year",
+  "note": "gold query failed with error: ('42S22', \"[42S22] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Invalid column name 'year'. (207) (SQLExecDirectW)\")"
+ },
+ {
+  "lv": "native",
+  "mod": "General",
+  "n": 2,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "General",
+  "n": 3,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "General",
+  "n": 4,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "General",
+  "n": 5,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "General",
+  "n": 6,
+  "rsm": false,
+  "ours": false,
+  "why": "full tuple compare failed",
+  "note": "full tuple compare failed"
+ },
+ {
+  "lv": "native",
+  "mod": "General",
+  "n": 7,
+  "rsm": false,
+  "ours": false,
+  "why": "full tuple compare failed",
+  "note": "full tuple compare failed"
+ },
+ {
+  "lv": "native",
+  "mod": "General",
+  "n": 8,
+  "rsm": false,
+  "ours": false,
+  "why": "asymmetrical tuple result size",
+  "note": "asymmetrical tuple result size"
+ },
+ {
+  "lv": "native",
+  "mod": "General",
+  "n": 9,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "General",
+  "n": 10,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Human Resources",
+  "n": 1,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Human Resources",
+  "n": 2,
+  "rsm": true,
+  "ours": false,
+  "why": "predicted query failed with error: no such function: YEAR",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Human Resources",
+  "n": 3,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Human Resources",
+  "n": 4,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Human Resources",
+  "n": 5,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Human Resources",
+  "n": 6,
+  "rsm": false,
+  "ours": false,
+  "why": "full tuple compare failed",
+  "note": "full tuple compare failed"
+ },
+ {
+  "lv": "native",
+  "mod": "Human Resources",
+  "n": 7,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Human Resources",
+  "n": 8,
+  "rsm": false,
+  "ours": false,
+  "why": "asymmetrical tuple result size",
+  "note": "asymmetrical tuple result size"
+ },
+ {
+  "lv": "native",
+  "mod": "Human Resources",
+  "n": 9,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Human Resources",
+  "n": 10,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Human Resources",
+  "n": 11,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Human Resources",
+  "n": 12,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Human Resources",
+  "n": 13,
+  "rsm": false,
+  "ours": false,
+  "why": "asymmetrical tuple result size",
+  "note": "asymmetrical tuple result size"
+ },
+ {
+  "lv": "native",
+  "mod": "Human Resources",
+  "n": 14,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Human Resources",
+  "n": 15,
+  "rsm": true,
+  "ours": false,
+  "why": "full tuple compare failed",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Human Resources",
+  "n": 16,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Human Resources",
+  "n": 17,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Human Resources",
+  "n": 18,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Human Resources",
+  "n": 19,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Human Resources",
+  "n": 20,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Inventory and Production",
+  "n": 1,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Inventory and Production",
+  "n": 2,
+  "rsm": false,
+  "ours": false,
+  "why": "asymmetrical tuple result size",
+  "note": "asymmetrical tuple result size"
+ },
+ {
+  "lv": "native",
+  "mod": "Inventory and Production",
+  "n": 3,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Inventory and Production",
+  "n": 4,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Inventory and Production",
+  "n": 5,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Inventory and Production",
+  "n": 6,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Inventory and Production",
+  "n": 7,
+  "rsm": false,
+  "ours": false,
+  "why": "asymmetrical tuple result size",
+  "note": "asymmetrical tuple result size"
+ },
+ {
+  "lv": "native",
+  "mod": "Inventory and Production",
+  "n": 8,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Inventory and Production",
+  "n": 9,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Inventory and Production",
+  "n": 10,
+  "rsm": false,
+  "ours": false,
+  "why": "full tuple compare failed",
+  "note": "full tuple compare failed"
+ },
+ {
+  "lv": "native",
+  "mod": "Reports",
+  "n": 1,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Reports",
+  "n": 2,
+  "rsm": false,
+  "ours": false,
+  "why": "asymmetrical tuple result size",
+  "note": "asymmetrical tuple result size"
+ },
+ {
+  "lv": "native",
+  "mod": "Reports",
+  "n": 3,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Reports",
+  "n": 4,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Reports",
+  "n": 5,
+  "rsm": true,
+  "ours": false,
+  "why": "gold query failed with error: near \"1\": syntax error",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Reports",
+  "n": 6,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Reports",
+  "n": 7,
+  "rsm": false,
+  "ours": false,
+  "why": "asymmetrical tuple result size",
+  "note": "asymmetrical tuple result size"
+ },
+ {
+  "lv": "native",
+  "mod": "Reports",
+  "n": 8,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Reports",
+  "n": 9,
+  "rsm": false,
+  "ours": false,
+  "why": "predicted query failed with error: no such column: EXCFONTING",
+  "note": "predicted query failed with error: ('42S22', \"[42S22] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Invalid column name 'EXCFONTING'. (207) (SQLExecDirectW)\")"
+ },
+ {
+  "lv": "native",
+  "mod": "Reports",
+  "n": 10,
+  "rsm": false,
+  "ours": false,
+  "why": "full tuple compare failed",
+  "note": "full tuple compare failed"
+ },
+ {
+  "lv": "native",
+  "mod": "Sales Opportunities",
+  "n": 1,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Sales Opportunities",
+  "n": 2,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Sales Opportunities",
+  "n": 3,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Sales Opportunities",
+  "n": 4,
+  "rsm": true,
+  "ours": false,
+  "why": "gold query failed with error: no such function: year",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Sales Opportunities",
+  "n": 5,
+  "rsm": false,
+  "ours": false,
+  "why": "gold query failed with error: no such function: year",
+  "note": "asymmetrical tuple result size"
+ },
+ {
+  "lv": "native",
+  "mod": "Sales Opportunities",
+  "n": 6,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Sales Opportunities",
+  "n": 7,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Sales Opportunities",
+  "n": 8,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Sales Opportunities",
+  "n": 9,
+  "rsm": false,
+  "ours": false,
+  "why": "asymmetrical tuple result size",
+  "note": "asymmetrical tuple result size"
+ },
+ {
+  "lv": "native",
+  "mod": "Sales Opportunities",
+  "n": 10,
+  "rsm": false,
+  "ours": false,
+  "why": "gold query failed with error: no such function: year",
+  "note": "full tuple compare failed"
+ },
+ {
+  "lv": "native",
+  "mod": "Service",
+  "n": 1,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Service",
+  "n": 2,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Service",
+  "n": 3,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Service",
+  "n": 4,
+  "rsm": true,
+  "ours": false,
+  "why": "predicted query failed with error: near \"1\": syntax error",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Service",
+  "n": 5,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Service",
+  "n": 6,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "native",
+  "mod": "Service",
+  "n": 7,
+  "rsm": false,
+  "ours": false,
+  "why": "full tuple compare failed",
+  "note": "full tuple compare failed"
+ },
+ {
+  "lv": "native",
+  "mod": "Service",
+  "n": 8,
+  "rsm": false,
+  "ours": false,
+  "why": "predicted query failed with error: no such column: OINS.BPSHIPADDR",
+  "note": "predicted query failed with error: ('42S22', \"[42S22] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Invalid column name 'BPSHIPADDR'. (207) (SQLExecDirectW); [42S22] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Invalid column name 'BPBILLADDR'. (207); [42S22] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Invalid column name 'BPE_MAIL'. (207)\")"
+ },
+ {
+  "lv": "native",
+  "mod": "Service",
+  "n": 9,
+  "rsm": false,
+  "ours": false,
+  "why": "asymmetrical tuple result size",
+  "note": "asymmetrical tuple result size"
+ },
+ {
+  "lv": "native",
+  "mod": "Service",
+  "n": 10,
+  "rsm": false,
+  "ours": false,
+  "why": "asymmetrical tuple result size",
+  "note": "asymmetrical tuple result size"
+ },
+ {
+  "lv": "least",
+  "mod": "Banking",
+  "n": 1,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "least",
+  "mod": "Banking",
+  "n": 2,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "least",
+  "mod": "Banking",
+  "n": 3,
+  "rsm": false,
+  "ours": false,
+  "why": "asymmetrical tuple result size",
+  "note": "asymmetrical tuple result size"
+ },
+ {
+  "lv": "least",
+  "mod": "Banking",
+  "n": 4,
+  "rsm": false,
+  "ours": false,
+  "why": "full tuple compare failed",
+  "note": "full tuple compare failed"
+ },
+ {
+  "lv": "least",
+  "mod": "Banking",
+  "n": 5,
+  "rsm": false,
+  "ours": false,
+  "why": "gold query failed with error: no such function: year",
+  "note": "asymmetrical tuple result size"
+ },
+ {
+  "lv": "least",
+  "mod": "Banking",
+  "n": 6,
+  "rsm": false,
+  "ours": false,
+  "why": "predicted query failed with error: no such column: RCT1.WTAPPLD",
+  "note": "predicted query failed with error: ('42S22', \"[42S22] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Invalid column name 'COUNTRYCOD'. (207) (SQLExecDirectW); [42S22] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Invalid column name 'WTAPPLD'. (207)\")"
+ },
+ {
+  "lv": "least",
+  "mod": "Banking",
+  "n": 7,
+  "rsm": false,
+  "ours": false,
+  "why": "full tuple compare failed",
+  "note": "full tuple compare failed"
+ },
+ {
+  "lv": "least",
+  "mod": "Banking",
+  "n": 8,
+  "rsm": false,
+  "ours": false,
+  "why": "full tuple compare failed",
+  "note": "full tuple compare failed"
+ },
+ {
+  "lv": "least",
+  "mod": "Banking",
+  "n": 9,
+  "rsm": false,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "asymmetrical tuple result size"
+ },
+ {
+  "lv": "least",
+  "mod": "Banking",
+  "n": 10,
+  "rsm": false,
+  "ours": false,
+  "why": "full tuple compare failed",
+  "note": "full tuple compare failed"
+ },
+ {
+  "lv": "least",
+  "mod": "Business Partners",
+  "n": 1,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "least",
+  "mod": "Business Partners",
+  "n": 2,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "least",
+  "mod": "Business Partners",
+  "n": 3,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "least",
+  "mod": "Business Partners",
+  "n": 4,
+  "rsm": false,
+  "ours": false,
+  "why": "asymmetrical tuple result size",
+  "note": "asymmetrical tuple result size"
+ },
+ {
+  "lv": "least",
+  "mod": "Business Partners",
+  "n": 5,
+  "rsm": false,
+  "ours": false,
+  "why": "asymmetrical tuple result size",
+  "note": "asymmetrical tuple result size"
+ },
+ {
+  "lv": "least",
+  "mod": "Business Partners",
+  "n": 6,
+  "rsm": true,
+  "ours": false,
+  "why": "full tuple compare failed",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "least",
+  "mod": "Business Partners",
+  "n": 7,
+  "rsm": true,
+  "ours": false,
+  "why": "gold query failed with error: no such function: Year",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "least",
+  "mod": "Business Partners",
+  "n": 8,
+  "rsm": false,
+  "ours": false,
+  "why": "asymmetrical tuple result size",
+  "note": "asymmetrical tuple result size"
+ },
+ {
+  "lv": "least",
+  "mod": "Business Partners",
+  "n": 9,
+  "rsm": false,
+  "ours": false,
+  "why": "asymmetrical tuple result size",
+  "note": "asymmetrical tuple result size"
+ },
+ {
+  "lv": "least",
+  "mod": "Business Partners",
+  "n": 10,
+  "rsm": false,
+  "ours": false,
+  "why": "full tuple compare failed",
+  "note": "full tuple compare failed"
+ },
+ {
+  "lv": "least",
+  "mod": "Finance",
+  "n": 1,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "least",
+  "mod": "Finance",
+  "n": 2,
+  "rsm": false,
+  "ours": false,
+  "why": "gold query failed with error: no such function: year",
+  "note": "full tuple compare failed"
+ },
+ {
+  "lv": "least",
+  "mod": "Finance",
+  "n": 3,
+  "rsm": false,
+  "ours": false,
+  "why": "asymmetrical tuple result size",
+  "note": "asymmetrical tuple result size"
+ },
+ {
+  "lv": "least",
+  "mod": "Finance",
+  "n": 4,
+  "rsm": true,
+  "ours": false,
+  "why": "asymmetrical tuple result size",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "least",
+  "mod": "Finance",
+  "n": 5,
+  "rsm": false,
+  "ours": false,
+  "why": "predicted query failed with error: no such column: SRCOBJTYPE",
+  "note": "predicted query failed with error: ('42S22', \"[42S22] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Invalid column name 'SRCOBJTYPE'. (207) (SQLExecDirectW)\")"
+ },
+ {
+  "lv": "least",
+  "mod": "Finance",
+  "n": 6,
+  "rsm": false,
+  "ours": false,
+  "why": "gold query failed with error: near \"1\": syntax error",
+  "note": "full tuple compare failed"
+ },
+ {
+  "lv": "least",
+  "mod": "Finance",
+  "n": 7,
+  "rsm": true,
+  "ours": false,
+  "why": "gold query failed with error: no such function: year",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "least",
+  "mod": "Finance",
+  "n": 8,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "least",
+  "mod": "Finance",
+  "n": 9,
+  "rsm": false,
+  "ours": false,
+  "why": "asymmetrical tuple result size",
+  "note": "asymmetrical tuple result size"
+ },
+ {
+  "lv": "least",
+  "mod": "Finance",
+  "n": 10,
+  "rsm": true,
+  "ours": false,
+  "why": "gold query failed with error: no such function: year",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "least",
+  "mod": "General",
+  "n": 1,
+  "rsm": false,
+  "ours": false,
+  "why": "gold query failed with error: no such column: year",
+  "note": "gold query failed with error: ('42S22', \"[42S22] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Invalid column name 'year'. (207) (SQLExecDirectW)\")"
+ },
+ {
+  "lv": "least",
+  "mod": "General",
+  "n": 2,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "least",
+  "mod": "General",
+  "n": 3,
+  "rsm": false,
+  "ours": false,
+  "why": "full tuple compare failed",
+  "note": "full tuple compare failed"
+ },
+ {
+  "lv": "least",
+  "mod": "General",
+  "n": 4,
+  "rsm": false,
+  "ours": false,
+  "why": "asymmetrical tuple result size",
+  "note": "asymmetrical tuple result size"
+ },
+ {
+  "lv": "least",
+  "mod": "General",
+  "n": 5,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "least",
+  "mod": "General",
+  "n": 6,
+  "rsm": false,
+  "ours": false,
+  "why": "asymmetrical tuple result size",
+  "note": "asymmetrical tuple result size"
+ },
+ {
+  "lv": "least",
+  "mod": "General",
+  "n": 7,
+  "rsm": false,
+  "ours": false,
+  "why": "full tuple compare failed",
+  "note": "full tuple compare failed"
+ },
+ {
+  "lv": "least",
+  "mod": "General",
+  "n": 8,
+  "rsm": false,
+  "ours": false,
+  "why": "asymmetrical tuple result size",
+  "note": "asymmetrical tuple result size"
+ },
+ {
+  "lv": "least",
+  "mod": "General",
+  "n": 9,
+  "rsm": false,
+  "ours": false,
+  "why": "predicted query failed with error: ambiguous column name: _LEFT",
+  "note": "predicted query failed with error: ('42000', \"[42000] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Ambiguous column name '_LEFT'. (209) (SQLExecDirectW); [42000] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Ambiguous column name '_TOP'. (209)\")"
+ },
+ {
+  "lv": "least",
+  "mod": "General",
+  "n": 10,
+  "rsm": false,
+  "ours": false,
+  "why": "predicted query failed with error: no such table: INFORMATION_SCHEMA.COLUMNS",
+  "note": "asymmetrical tuple result size"
+ },
+ {
+  "lv": "least",
+  "mod": "Human Resources",
+  "n": 1,
+  "rsm": false,
+  "ours": false,
+  "why": "asymmetrical tuple result size",
+  "note": "asymmetrical tuple result size"
+ },
+ {
+  "lv": "least",
+  "mod": "Human Resources",
+  "n": 2,
+  "rsm": true,
+  "ours": false,
+  "why": "predicted query failed with error: no such function: YEAR",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "least",
+  "mod": "Human Resources",
+  "n": 3,
+  "rsm": false,
+  "ours": false,
+  "why": "full tuple compare failed",
+  "note": "full tuple compare failed"
+ },
+ {
+  "lv": "least",
+  "mod": "Human Resources",
+  "n": 4,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "least",
+  "mod": "Human Resources",
+  "n": 5,
+  "rsm": false,
+  "ours": false,
+  "why": "asymmetrical tuple result size",
+  "note": "asymmetrical tuple result size"
+ },
+ {
+  "lv": "least",
+  "mod": "Human Resources",
+  "n": 6,
+  "rsm": true,
+  "ours": false,
+  "why": "full tuple compare failed",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "least",
+  "mod": "Human Resources",
+  "n": 7,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "least",
+  "mod": "Human Resources",
+  "n": 8,
+  "rsm": false,
+  "ours": false,
+  "why": "asymmetrical tuple result size",
+  "note": "asymmetrical tuple result size"
+ },
+ {
+  "lv": "least",
+  "mod": "Human Resources",
+  "n": 9,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "least",
+  "mod": "Human Resources",
+  "n": 10,
+  "rsm": false,
+  "ours": false,
+  "why": "predicted query failed with error: ambiguous column name: LOGINSTANC",
+  "note": "predicted query failed with error: ('42000', \"[42000] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Ambiguous column name 'LOGINSTANC'. (209) (SQLExecDirectW)\")"
+ },
+ {
+  "lv": "least",
+  "mod": "Human Resources",
+  "n": 11,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "least",
+  "mod": "Human Resources",
+  "n": 12,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "least",
+  "mod": "Human Resources",
+  "n": 13,
+  "rsm": false,
+  "ours": false,
+  "why": "asymmetrical tuple result size",
+  "note": "asymmetrical tuple result size"
+ },
+ {
+  "lv": "least",
+  "mod": "Human Resources",
+  "n": 14,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "least",
+  "mod": "Human Resources",
+  "n": 15,
+  "rsm": true,
+  "ours": false,
+  "why": "full tuple compare failed",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "least",
+  "mod": "Human Resources",
+  "n": 16,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "least",
+  "mod": "Human Resources",
+  "n": 17,
+  "rsm": false,
+  "ours": false,
+  "why": "asymmetrical tuple result size",
+  "note": "asymmetrical tuple result size"
+ },
+ {
+  "lv": "least",
+  "mod": "Human Resources",
+  "n": 18,
+  "rsm": false,
+  "ours": false,
+  "why": "asymmetrical tuple result size",
+  "note": "asymmetrical tuple result size"
+ },
+ {
+  "lv": "least",
+  "mod": "Human Resources",
+  "n": 19,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "least",
+  "mod": "Human Resources",
+  "n": 20,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "least",
+  "mod": "Inventory and Production",
+  "n": 1,
+  "rsm": false,
+  "ours": false,
+  "why": "predicted query failed with error: ambiguous column name: ONHAND",
+  "note": "predicted query failed with error: ('42000', \"[42000] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Ambiguous column name 'ONHAND'. (209) (SQLExecDirectW); [42000] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Ambiguous column name 'ISCOMMITED'. (209); [42000] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Ambiguous column name 'ONORDER'. (209)\")"
+ },
+ {
+  "lv": "least",
+  "mod": "Inventory and Production",
+  "n": 2,
+  "rsm": false,
+  "ours": false,
+  "why": "asymmetrical tuple result size",
+  "note": "asymmetrical tuple result size"
+ },
+ {
+  "lv": "least",
+  "mod": "Inventory and Production",
+  "n": 3,
+  "rsm": false,
+  "ours": false,
+  "why": "predicted query failed with error: no such column: OITM.VENDORCODE",
+  "note": "predicted query failed with error: ('42S22', \"[42S22] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Invalid column name 'VENDORCODE'. (207) (SQLExecDirectW)\")"
+ },
+ {
+  "lv": "least",
+  "mod": "Inventory and Production",
+  "n": 4,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "least",
+  "mod": "Inventory and Production",
+  "n": 5,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "least",
+  "mod": "Inventory and Production",
+  "n": 6,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "least",
+  "mod": "Inventory and Production",
+  "n": 7,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "least",
+  "mod": "Inventory and Production",
+  "n": 8,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "least",
+  "mod": "Inventory and Production",
+  "n": 9,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "least",
+  "mod": "Inventory and Production",
+  "n": 10,
+  "rsm": false,
+  "ours": false,
+  "why": "predicted query failed with error: no such column: VOLUME",
+  "note": "predicted query failed with error: ('42S22', \"[42S22] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Invalid column name 'VOLUME'. (207) (SQLExecDirectW)\")"
+ },
+ {
+  "lv": "least",
+  "mod": "Reports",
+  "n": 1,
+  "rsm": false,
+  "ours": false,
+  "why": "full tuple compare failed",
+  "note": "full tuple compare failed"
+ },
+ {
+  "lv": "least",
+  "mod": "Reports",
+  "n": 2,
+  "rsm": false,
+  "ours": false,
+  "why": "asymmetrical tuple result size",
+  "note": "asymmetrical tuple result size"
+ },
+ {
+  "lv": "least",
+  "mod": "Reports",
+  "n": 3,
+  "rsm": false,
+  "ours": false,
+  "why": "asymmetrical tuple result size",
+  "note": "asymmetrical tuple result size"
+ },
+ {
+  "lv": "least",
+  "mod": "Reports",
+  "n": 4,
+  "rsm": false,
+  "ours": false,
+  "why": "predicted query failed with error: no such column: UPDATEDATE",
+  "note": "predicted query failed with error: ('42S22', \"[42S22] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Invalid column name 'UPDATEDATE'. (207) (SQLExecDirectW); [42S22] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Invalid column name 'CREATEDATE'. (207)\")"
+ },
+ {
+  "lv": "least",
+  "mod": "Reports",
+  "n": 5,
+  "rsm": true,
+  "ours": false,
+  "why": "gold query failed with error: near \"1\": syntax error",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "least",
+  "mod": "Reports",
+  "n": 6,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "least",
+  "mod": "Reports",
+  "n": 7,
+  "rsm": false,
+  "ours": false,
+  "why": "asymmetrical tuple result size",
+  "note": "asymmetrical tuple result size"
+ },
+ {
+  "lv": "least",
+  "mod": "Reports",
+  "n": 8,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "least",
+  "mod": "Reports",
+  "n": 9,
+  "rsm": false,
+  "ours": false,
+  "why": "predicted query failed with error: no such column: RDOC.EXCFONTING",
+  "note": "predicted query failed with error: ('42S22', \"[42S22] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Invalid column name 'EXCFONTING'. (207) (SQLExecDirectW)\")"
+ },
+ {
+  "lv": "least",
+  "mod": "Reports",
+  "n": 10,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "least",
+  "mod": "Sales Opportunities",
+  "n": 1,
+  "rsm": false,
+  "ours": false,
+  "why": "asymmetrical tuple result size",
+  "note": "asymmetrical tuple result size"
+ },
+ {
+  "lv": "least",
+  "mod": "Sales Opportunities",
+  "n": 2,
+  "rsm": false,
+  "ours": false,
+  "why": "full tuple compare failed",
+  "note": "full tuple compare failed"
+ },
+ {
+  "lv": "least",
+  "mod": "Sales Opportunities",
+  "n": 3,
+  "rsm": false,
+  "ours": false,
+  "why": "predicted query failed with error: no such column: CLOSEPRCNT",
+  "note": "predicted query failed with error: ('42S22', \"[42S22] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Invalid column name 'CLOSEPRCNT'. (207) (SQLExecDirectW)\")"
+ },
+ {
+  "lv": "least",
+  "mod": "Sales Opportunities",
+  "n": 4,
+  "rsm": true,
+  "ours": false,
+  "why": "gold query failed with error: no such function: year",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "least",
+  "mod": "Sales Opportunities",
+  "n": 5,
+  "rsm": false,
+  "ours": false,
+  "why": "gold query failed with error: no such function: year",
+  "note": "asymmetrical tuple result size"
+ },
+ {
+  "lv": "least",
+  "mod": "Sales Opportunities",
+  "n": 6,
+  "rsm": false,
+  "ours": false,
+  "why": "full tuple compare failed",
+  "note": "full tuple compare failed"
+ },
+ {
+  "lv": "least",
+  "mod": "Sales Opportunities",
+  "n": 7,
+  "rsm": false,
+  "ours": false,
+  "why": "predicted query failed with error: near \"=\": syntax error",
+  "note": "predicted query failed with error: ('42S22', \"[42S22] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Invalid column name 'CLOPRCNT'. (207) (SQLExecDirectW)\")"
+ },
+ {
+  "lv": "least",
+  "mod": "Sales Opportunities",
+  "n": 8,
+  "rsm": false,
+  "ours": false,
+  "why": "asymmetrical tuple result size",
+  "note": "asymmetrical tuple result size"
+ },
+ {
+  "lv": "least",
+  "mod": "Sales Opportunities",
+  "n": 9,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "least",
+  "mod": "Sales Opportunities",
+  "n": 10,
+  "rsm": false,
+  "ours": false,
+  "why": "gold query failed with error: no such function: year",
+  "note": "predicted query failed with error: ('42S22', \"[42S22] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Invalid column name 'GP_LC'. (207) (SQLExecDirectW)\")"
+ },
+ {
+  "lv": "least",
+  "mod": "Service",
+  "n": 1,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "least",
+  "mod": "Service",
+  "n": 2,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "least",
+  "mod": "Service",
+  "n": 3,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "least",
+  "mod": "Service",
+  "n": 4,
+  "rsm": true,
+  "ours": false,
+  "why": "predicted query failed with error: near \"1\": syntax error",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "least",
+  "mod": "Service",
+  "n": 5,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "least",
+  "mod": "Service",
+  "n": 6,
+  "rsm": true,
+  "ours": true,
+  "why": "full tuple compare succeeded",
+  "note": "full tuple compare succeeded"
+ },
+ {
+  "lv": "least",
+  "mod": "Service",
+  "n": 7,
+  "rsm": false,
+  "ours": false,
+  "why": "asymmetrical tuple result size",
+  "note": "asymmetrical tuple result size"
+ },
+ {
+  "lv": "least",
+  "mod": "Service",
+  "n": 8,
+  "rsm": false,
+  "ours": false,
+  "why": "predicted query failed with error: no such column: OSCL.BLOCK",
+  "note": "predicted query failed with error: ('42S22', \"[42S22] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Invalid column name 'BLOCK'. (207) (SQLExecDirectW); [42S22] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Invalid column name 'ZIP'. (207); [42S22] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Invalid column name 'COUNTY'. (207); [42S22] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Invalid column name 'BUILDING'. (207); [42S22] [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]The ntext data type cannot be selected as DISTINCT because it is not comparable. (421)\")"
+ },
+ {
+  "lv": "least",
+  "mod": "Service",
+  "n": 9,
+  "rsm": false,
+  "ours": false,
+  "why": "asymmetrical tuple result size",
+  "note": "asymmetrical tuple result size"
+ },
+ {
+  "lv": "least",
+  "mod": "Service",
+  "n": 10,
+  "rsm": false,
+  "ours": false,
+  "why": "asymmetrical tuple result size",
+  "note": "asymmetrical tuple result size"
+ }
+]

@@ -109,7 +109,7 @@ def zeroshot_section(pap):
           "Same prompt template as SNAILS (`gpt-query-generation.json` + `#Table( col type, ...)` schema block), SQLite "
           "dialect. Arms: **zs-raw** = schema only (the paper's setting); **zs-desc** = + SAP table/column descriptions "
           "inline; **zs-kg** = + descriptions + inferred join paths. Scored with a port of the paper's automatic scorer "
-          "(`semantic_compare.compare_gold_to_generated`, validated 91/96 agreement on the paper's own gpt-4o annotations) "
+          "(`semantic_compare.compare_gold_to_generated`, reproduces the paper's gpt-4o result_set_match labels on 88/100 questions per level; see check_scorer_agreement.py) "
           "and with ours. Mean ± sd over runs (temperature 0 / reasoning none).\n",
           "| model | level | " + " | ".join(f"{a} (paper scorer)" for a in zarms) + " | " + " | ".join(f"{a} (ours)" for a in zarms) + " | runs |",
           "|---|---|" + "---|" * (2 * len(zarms) + 1)]
