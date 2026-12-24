@@ -1,0 +1,552 @@
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{enumitem}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\setlist{nosep,leftmargin=*}
+
+\newcommand{\arm}[1]{\textsf{#1}}
+
+\title{What Belongs in a Semantic Layer?\\
+\large Knowledge Graphs for Enterprise Text-to-SQL Agents}
+
+\author{
+  {Abir Chakraborty}\\
+  {Microsoft}\\
+  \texttt{abchak@microsoft.com}
+}
+
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Enterprise databases defeat LLM-based text-to-SQL systems for reasons that have little to do with SQL itself: hundreds to thousands of tables, cryptic abbreviated identifiers, undocumented join paths, and business vocabulary that never appears in the schema.
+A common prescription is a \emph{semantic layer}---an ontology or knowledge graph (KG) describing what the data means.
+Yet semantic layers can be assembled from very different sources, and it is unclear which content actually helps.
+We compile a KG semantic layer offline from three sources---(i)~the data itself (column profiles, value vocabularies, joins inferred from inclusion dependencies), (ii)~vendor-shipped documentation (data dictionaries), and (iii)~annotated historical queries (join usage, business-term rules, solved examples)---and serve it to a single tool-using agent through a fixed set of tools, so that controlled arms isolate the contribution of each source.
+On the SAP Business One database of SNAILS (2{,}588 tables), vendor descriptions raise GPT-4.1 agent accuracy from 40\% to 77\% under the least-natural identifiers ($p<10^{-9}$), eliminate the identifier-naturalness penalty, and cut tool calls by 42\%, exceeding the best published result on these questions (44\%) by 33 points; a zero-shot replication of the original protocol shows that descriptions, not join paths, carry the gain.
+Data-derived profiles alone yield no significant improvement on any benchmark.
+On BEAVER (2026 release, end-to-end setting) our agent scores 14.0 on the official development sample, on par with the top leaderboard entry (14.1).
+Knowledge mined from the 7{,}557 remaining public questions more than doubles accuracy (15.0$\to$33.2), but an ablation shows the gain is driven almost entirely by retrieved solved examples, halves when training questions that share a table set with a test question are removed, and disappears on real query logs.
+We conclude that a semantic layer's value lies in human-authored \emph{meaning}---descriptions and verified examples---rather than in structure recoverable from the data, and we propose leakage controls for evaluating usage-mined knowledge.
+\end{abstract}
+
+%=====================================================================
+\section{Introduction}
+%=====================================================================
+
+\subsection{Problem statement}
+
+Large language models (LLMs) now exceed 85\% execution accuracy on academic text-to-SQL benchmarks such as Spider~\citep{yu2018spider}, yet accuracy collapses on enterprise data.
+On Spider~2.0~\citep{lei2025spider2} and BEAVER~\citep{chen2024beaver}, state-of-the-art systems answer only a small fraction of questions; the official BEAVER leaderboard~\citep{beaverleaderboard} is topped by systems scoring about 14\% in the end-to-end setting.
+SNAILS~\citep{luoma2025snails} isolates one of the causes: when identifiers are replaced by the kind of abbreviations common in enterprise systems (e.g., \texttt{OCTG}, \texttt{PyGp}, \texttt{I\_num}), GPT-4o's accuracy on the SAP Business One questions drops from 65\% to 44\%.
+
+Enterprise schemas are hard for four compounding reasons:
+(1)~\emph{scale}---thousands of tables, so the relevant ones must be found before they can be used;
+(2)~\emph{opacity}---identifiers are abbreviated or vendor-coded, so names do not reveal meaning;
+(3)~\emph{implicit structure}---foreign keys are often undeclared, so join paths must be guessed; and
+(4)~\emph{business semantics}---user vocabulary (``active employee'', ``net-30 terms'') maps to predicates and codes that appear nowhere in the schema.
+
+The standard industrial response is a \emph{semantic layer}: a curated model of entities, attributes, relationships, and business definitions that sits between users and physical tables, often represented as an ontology or knowledge graph.
+However, building a semantic layer is expensive, and the content that goes into one can come from very different places: the data itself, vendor documentation, or the history of queries people have written.
+\textbf{This paper asks which of these sources actually improve LLM text-to-SQL on opaque enterprise schemas, and by how much.}
+
+\subsection{Literature survey}
+
+\paragraph{Benchmarks.}
+Spider~\citep{yu2018spider} established cross-domain text-to-SQL; BIRD~\citep{li2023bird} added dirty values and external ``evidence'' strings that supply business knowledge per question.
+Dr.Spider~\citep{chang2023drspider} perturbs schemas to measure robustness.
+SNAILS~\citep{luoma2025snails} systematically varies identifier \emph{naturalness} over nine real databases and shows a monotone accuracy decline as names become less natural.
+Spider~2.0~\citep{lei2025spider2} and BEAVER~\citep{chen2024beaver} target enterprise workloads with large warehouses, long queries, and private data; BEAVER draws its databases and questions from real organizations and keeps a private test set.
+
+\paragraph{LLM text-to-SQL methods.}
+Early neural parsers focused on schema linking~\citep{wang2020ratsql,li2023resdsql}.
+LLM-era methods fall into roughly five families (see the surveys~\citep{hong2024survey,liu2024nl2sqlsurvey}):
+\emph{prompt engineering and decomposition} (C3~\citep{dong2023c3}, DIN-SQL~\citep{pourreza2023dinsql});
+\emph{example selection} (DAIL-SQL~\citep{gao2024dailsql}), which retrieves similar question--SQL pairs as few-shot demonstrations;
+\emph{multi-stage pipelines} with schema filtering, value retrieval, and candidate selection (MAC-SQL~\citep{wang2025macsql}, CHESS~\citep{talaei2024chess}, CHASE-SQL~\citep{pourreza2024chasesql});
+\emph{fine-tuned models} (CodeS~\citep{li2024codes}); and, increasingly,
+\emph{agentic} systems that interleave reasoning with tool calls~\citep{yao2023react}, exploring the database before committing to a query (ReFoRCE~\citep{deng2025reforce}, the Spider~2.0 agents).
+These methods mostly improve \emph{how} the model reasons over a schema; comparatively little work varies \emph{what knowledge about the schema} the model is given while holding the method fixed.
+
+\paragraph{Ontologies and knowledge graphs for database access.}
+Ontology-based data access (OBDA) maps relational data to a conceptual model and answers queries over the ontology~\citep{poggi2008obda,calvanese2017ontop}.
+\citet{sequeda2024kgbench} report that representing an insurance database as a KG raised GPT-4 zero-shot accuracy from 16\% to 54\% on enterprise questions, an influential result behind the ``KG as semantic layer'' argument.
+GraphRAG~\citep{edge2024graphrag} popularized LLM-built graphs as retrieval substrates for unstructured text.
+Our work differs in two ways: we evaluate on public benchmarks designed to stress enterprise conditions, and we decompose the KG by \emph{source} to attribute gains.
+
+\paragraph{Data profiling and dependency discovery.}
+Column statistics, value distributions, and inclusion dependencies can be discovered automatically~\citep{abedjan2015profiling,zhang2010fkdiscovery}; such profiles are a natural, zero-cost way to populate a semantic layer and are used by recent pipelines for value retrieval~\citep{talaei2024chess}.
+
+\paragraph{Contamination.}
+When demonstrations or training data come from the same distribution as the test set, memorization and template overlap can inflate scores~\citep{ranaldi2024contamination}; benchmarks with synthetic, template-generated questions are especially exposed.
+
+\subsection{Approaches to supplying schema knowledge}
+
+Existing approaches can be organized along two axes.
+\emph{Source}: knowledge may come from (a)~the schema (names, types, declared keys), (b)~the data (profiles, value samples, inferred joins), (c)~documentation (data dictionaries, vendor metadata, wikis), or (d)~usage (query logs, annotated question--SQL pairs, per-question evidence as in BIRD).
+\emph{Delivery}: knowledge may be (i)~stuffed into the prompt in full, (ii)~retrieved per question, or (iii)~exposed through tools that an agent calls on demand.
+Most published systems mix several sources and delivery modes at once, which makes it hard to tell which ingredient is responsible for an improvement.
+
+\subsection{Key idea and contributions}
+
+Our key idea is to treat the semantic layer as a \emph{knowledge graph compiled offline from separable sources} and to serve it to a \emph{fixed} tool-using agent through a \emph{fixed} tool interface.
+Only the content returned by the tools changes across experimental arms.
+This makes the semantic layer the controlled variable: any accuracy difference between arms is attributable to the knowledge source, not to prompting or agent design.
+Our contributions are:
+\begin{enumerate}
+  \item A source-separable KG semantic layer for relational databases, with a data layer (profiles, value vocabularies, inclusion-dependency joins), a documentation layer (vendor dictionaries), and a usage layer (join usage, business-term rules, value usage, and solved examples mined from annotated queries), served through a fixed set of agent tools (\S\ref{sec:method}).
+  \item A controlled evaluation on SNAILS and BEAVER with two LLMs, repeated runs, exact paired significance tests, and a faithful replication of the SNAILS zero-shot protocol (\S\ref{sec:results}).
+  \item Findings that sharpen the ``KG as semantic layer'' claim: vendor descriptions are decisive on opaque schemas (+37 points, opacity penalty eliminated); data-derived profiles and joins are not significant; usage-mined knowledge helps mainly through example retrieval whose benefit tracks train--test template overlap.
+  \item Leakage controls for usage-mined knowledge on benchmarks without a train split: a strict table-set-disjoint split, near-duplicate statistics, and evaluation on real (non-templated) query logs.
+\end{enumerate}
+
+%=====================================================================
+\section{Method}
+\label{sec:method}
+%=====================================================================
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\small,
+  src/.style={draw, rounded corners, align=center, minimum height=1.25cm, text width=2.6cm, fill=gray!10},
+  lay/.style={draw, rounded corners, align=center, minimum height=1.25cm, text width=4.4cm, fill=#1},
+  arr/.style={-{Latex[length=2mm]}, thick}
+]
+\node[src] (db) at (0,0) {Relational DB\\(schema + data)};
+\node[src] (doc) at (0,-1.7) {Vendor data\\dictionary};
+\node[src] (log) at (0,-3.4) {Annotated past\\queries (train)};
+
+\node[lay=blue!8] (L1) at (5.0,0) {\textbf{L0/L1 data layer}\\names, types, row counts,\\profiles, values, inferred joins};
+\node[lay=green!8] (L2) at (5.0,-1.7) {\textbf{L2 documentation layer}\\table \& column descriptions};
+\node[lay=orange!10] (L3) at (5.0,-3.4) {\textbf{L3 usage layer}\\joins used, aliases, values,\\business rules, examples};
+
+\begin{scope}[on background layer]
+\node[draw, thick, rounded corners, fill=white, fit=(L1)(L2)(L3), inner sep=7pt] (kg) {};
+\end{scope}
+\node[font=\small\bfseries, below=1pt of kg.south] {Knowledge-graph semantic layer (SQLite + FTS5)};
+
+\node[draw, rounded corners, align=center, fill=yellow!10, text width=3.0cm, minimum height=3.6cm] (agent) at (11.0,-1.7)
+  {\textbf{Tool-using agent}\\[4pt]\texttt{list\_tables}\\\texttt{search\_tables}\\\texttt{describe\_table}\\\texttt{run\_sql}\\\texttt{final\_answer}};
+
+\draw[arr] (db) -- (L1);
+\draw[arr] (doc) -- (L2);
+\draw[arr] (log) -- (L3);
+\draw[arr] (kg.east |- agent.west) -- node[above,font=\footnotesize]{tool results} (agent.west);
+\draw[arr, dashed] (agent.north) -- ++(0,1.05) -| node[pos=0.25,above,font=\footnotesize]{read-only SQL (\texttt{run\_sql})} (db.north);
+\end{tikzpicture}
+\caption{Architecture. The semantic layer is compiled offline from three separable sources and exposed through a fixed tool interface. Experimental arms differ only in which layers the tools draw from.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Agent}
+\label{sec:agent}
+
+All experiments use the same ReAct-style~\citep{yao2023react} agent (Figure~\ref{fig:arch}).
+The system prompt instructs the model to answer a question about a database by querying it with read-only SQL, warns that identifiers may be abbreviated, and asks for a final call to \texttt{final\_answer(answer, sql)} returning exactly the requested values.
+The agent has five tools:
+\texttt{list\_tables} (tables in scope with row counts),
+\texttt{search\_tables(query)} (ranked tables relevant to a phrase),
+\texttt{describe\_table(table)} (columns and what is known about them),
+\texttt{run\_sql(sql)} (a single \texttt{SELECT}/\texttt{WITH}, 50-row preview, 30\,s timeout), and
+\texttt{final\_answer}.
+The agent has a budget of 20 turns and is reminded to finish three turns before the limit.
+Model calls use the provider's default sampling with reasoning effort set to \emph{none} where applicable.
+The \emph{only} difference between arms is the content returned by \texttt{list\_tables}, \texttt{search\_tables}, and \texttt{describe\_table} (and, for usage arms, a context block appended to the question; \S\ref{sec:l3}).
+
+\subsection{Knowledge-graph semantic layer}
+
+The semantic layer is a property graph whose node types are \emph{Table}, \emph{Column}, \emph{Value}, \emph{BusinessTerm}, and \emph{QueryExample}, and whose edge types include \emph{hasColumn}, \emph{joinsWith} (with cardinality and evidence), \emph{describedAs}, \emph{calledAs} (column $\leftarrow$ business phrase), \emph{predicatedBy} (term $\to$ SQL predicate), and \emph{uses} (example $\to$ tables).
+For efficiency we materialize it as a per-database SQLite file with relational tables for nodes and edges and an FTS5 full-text index over table names, column names, categorical values, and descriptions.
+Each layer is compiled once, offline; at inference time the tools only read it.
+
+\paragraph{L0: raw schema.}
+Table and column names, declared types and primary keys, and row counts.
+\texttt{search\_tables} ranks tables by substring matches of question keywords in table names (weight 3) and column names (weight 1).
+
+\paragraph{L1: data profile.}
+For every column we compute non-null and distinct counts, minimum and maximum, and---for columns with at most 40 distinct values---the full value list with frequencies.
+Because none of the benchmark databases declares complete foreign keys, we infer joins from \emph{inclusion dependencies}~\citep{abedjan2015profiling,zhang2010fkdiscovery}: for each column $A$ with at least two distinct values and each candidate key column $B$ (all values distinct), we index up to 400 sampled values of $A$ against an inverted value index over key columns, and accept $A \subseteq B$ when containment $|A \cap B|/|A| \ge 0.9$.
+To suppress spurious matches between small integer domains we require numeric columns with fewer than five distinct values to share a name with the key, and reject numeric $A$ much smaller than $B$ unless names agree; we keep the best two targets per column, preferring same-name matches.
+A second pass adds composite (multi-column) relationships between identically named columns with $\ge 0.8$ mutual containment.
+Each inferred edge carries its cardinality (1:1, n:1, n:n) and coverage, and \texttt{describe\_table} lists up to 30 of them.
+With L1, \texttt{search\_tables} becomes BM25~\citep{robertson2009bm25} retrieval over names and categorical values, with a small prior for larger tables.
+
+\paragraph{L2: vendor documentation.}
+When the software vendor publishes a data dictionary, its table and column descriptions become \emph{describedAs} edges.
+For SAP Business One we use the description spreadsheets released with SNAILS, keyed by the native SAP identifier; for opaque renamed schemas, descriptions are attached through the positional table/column correspondence of the physical copy, so the agent never sees the benchmark's human-readable crosswalk names.
+For BEAVER's data-warehouse database we scraped the publisher's public data dictionary and documented join keys.
+Descriptions are appended to \texttt{list\_tables}/\texttt{search\_tables} results and to each column in \texttt{describe\_table}, and are added to the FTS index with the highest BM25 weight.
+
+\paragraph{L3: usage-mined knowledge.}
+\label{sec:l3}
+Many enterprises have a history of analyst-written SQL, sometimes annotated.
+BEAVER's public release annotates each question with its gold SQL, used tables, \emph{join keys}, a \emph{column mapping} from question phrases to columns, and \emph{domain knowledge} strings of the form \emph{``X'' is predicated by ``T.C = v''}.
+From a training pool of such annotated questions (never test questions) we mine five components:
+\begin{itemize}
+  \item \textbf{Joins (J):} join-key pairs and their usage counts (e.g., 144 distinct pairs on BEAVER-dw).
+  \item \textbf{Aliases (R):} for each column, the up to eight most frequent question phrases mapped to it.
+  \item \textbf{Values (R):} literals that appear in \texttt{WHERE} predicates, per column, after alias resolution.
+  \item \textbf{Rules (R):} business term $\to$ SQL predicate, with the table resolved through the column mapping and then the schema (223 rules on dw; 8 on nova; 1 on neutron).
+  \item \textbf{Examples (P):} question--SQL pairs indexed with BM25.
+\end{itemize}
+J and R are served through \texttt{describe\_table} (``join keys used by past queries'', ``how past questions refer to these columns'', ``domain rules on this table'').
+At question time, up to 12 rules whose phrase occurs in the question (substring, or all phrase tokens present) and the top-3 BM25-similar examples (SQL truncated to 1{,}800 characters) are appended to the question, labelled as references that ``may differ in details''.
+
+\subsection{Experimental arms}
+
+Table~\ref{tab:arms} lists the arms.
+\arm{raw}, \arm{prof}, and \arm{kg} are cumulative.
+The usage arms (\arm{tkJ}, \arm{tkR}, \arm{tkP}, \arm{tk}, \arm{tkS}) all sit on top of \arm{prof} and are only defined on BEAVER, the only benchmark with annotated queries.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Experimental arms. All arms use the same agent, prompt, tools, and turn budget.}
+\label{tab:arms}
+\begin{tabular}{lll}
+\toprule
+Arm & Layers & Content added \\
+\midrule
+\arm{raw}  & L0 & names, types, row counts; name-substring search \\
+\arm{prof} & L0+L1 & profiles, value lists, inferred joins; BM25 search over names and values \\
+\arm{kg}   & L0+L1+L2 & vendor table/column descriptions (SBOD: SAP; BEAVER-dw: MIT dictionary) \\
+\midrule
+\arm{tkJ} & \arm{prof}+L3 & join keys used by training queries \\
+\arm{tkR} & \arm{prof}+L3 & aliases, used values, business rules (in \texttt{describe}) + matched rules (in prompt) \\
+\arm{tkP} & \arm{prof}+L3 & top-3 similar training question--SQL pairs (in prompt) \\
+\arm{tk}  & \arm{prof}+L3 & J + R + P, random training pool \\
+\arm{tkS} & \arm{prof}+L3 & J + R + P, \emph{strict} training pool (table-set-disjoint from test) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Leakage controls for usage-mined knowledge}
+\label{sec:leak}
+
+BEAVER provides no training split: the public release consists of four development splits, and a private test set is held by the authors.
+We therefore use the official evaluation sample of 100 questions per split (drawn by the official scripts with a fixed seed) as our test set, and the remaining public questions of the same split as the training pool (dw: 5{,}687; nova: 953; neutron: 917).
+The real-query-log split \emph{dw\_real} runs on the dw database and uses dw's training pool; its 21 non-sampled questions are unused.
+Test question identifiers are verified to be absent from every training pool.
+
+Because BEAVER's synthetic questions are generated from templates, a random pool may contain near-paraphrases of test questions.
+We apply three controls:
+(1)~a \textbf{strict pool} that removes every training question whose (case-normalized) set of tables equals that of any test question, leaving dw 4{,}669, neutron 134, and dw\_real 5{,}481 (nova is infeasible: only one training question survives);
+(2)~\textbf{near-duplicate statistics}---the fraction of test questions whose most similar training question has token Jaccard similarity $\ge 0.8$; and
+(3)~reporting \textbf{dw\_real} separately, since its questions come from real users rather than templates.
+
+%=====================================================================
+\section{Experimental Setup}
+%=====================================================================
+
+\paragraph{SNAILS.}
+SNAILS~\citep{luoma2025snails} contains 503 questions over nine real databases.
+We focus on \textbf{SBOD}, the SAP Business One US demo company (2{,}588 tables; 100 questions in nine functional modules, each answered against its module's 7--71 populated tables, as in SNAILS), because it is the only SNAILS database with vendor-published documentation and the closest analogue of a commercial ERP system.
+We evaluate two identifier levels: \emph{Native} (SAP's own identifiers) and \emph{Least} (SNAILS' N3 least-natural renaming, e.g., \texttt{PayeeName}$\to$\texttt{Py\_nm}), applied physically to a copy of the database.
+We also run \arm{raw} and \arm{prof} on all 503 questions.
+Scoring uses a port of the SNAILS automatic result-set comparator, which agrees with the paper's own annotations on 91 of 96 gpt-4o SBOD predictions we could check, and our execution-match scorer (every gold column, as a value multiset, appears in the prediction with equal row count).
+For a like-for-like comparison with the paper we also replicate its \emph{zero-shot} protocol: one prompt with the full module schema in the SNAILS template, with three arms---\arm{zs-raw} (paper setting), \arm{zs-desc} (+ SAP descriptions inline), and \arm{zs-kg} (+ descriptions + inferred join paths).
+
+\paragraph{BEAVER.}
+We use the 2026 public release of BEAVER~\citep{chen2024beaver,beaverleaderboard}: three MySQL databases---\emph{dw} (97 tables, 1{,}530 columns), \emph{nova} (109 tables, 1{,}269 columns), and \emph{neutron} (175 tables, 819 columns)---and four splits (dw, nova, neutron, dw\_real), restored into a local MySQL~8 server.
+All runs follow \emph{Setting~0} (end-to-end): the agent sees only the question; it is given no gold tables, column mappings, join keys, or domain knowledge.
+Scoring uses a port of the official comparator (set equality of stringified rows with equal column count; both-empty counts as correct), with a 300\,s timeout for gold queries and 120\,s for predictions.
+Fourteen dw\_real gold queries return empty results.
+We report the 4-split average, as the leaderboard does, and BEAVER's per-question \emph{category} labels.
+We also ran the May-2025 public version (dw and a second database, nw, full development sets); every arm and model scored between 3\% and 7\% on dw, so we report it only briefly.
+
+\paragraph{Models and statistics.}
+We use two OpenAI models through an API: GPT-4.1 and GPT-6-Sol (reasoning effort \emph{none}); the zero-shot replication additionally uses GPT-4o (2024-11-20).
+On SBOD each configuration is run three times and we report mean $\pm$ standard deviation.
+Paired comparisons use the exact McNemar test~\citep{mcnemar1947} on per-question outcomes (on SBOD, the majority vote over runs); we report $b_{01}$/$b_{10}$, the number of questions only the second/first arm solves.
+Agent runs are fully parallel; all runs completed without unrecovered errors (transient API failures were retried).
+
+%=====================================================================
+\section{Results and Discussion}
+\label{sec:results}
+%=====================================================================
+
+\subsection{Vendor descriptions dominate on opaque ERP schemas (SNAILS-SBOD)}
+
+\begin{table}[t]
+\centering
+\small
+\caption{SNAILS-SBOD agent accuracy (\%, SNAILS automatic scorer; mean $\pm$ sd over 3 runs; 100 questions). Paper rows are the SNAILS authors' zero-shot results on the same questions.}
+\label{tab:sbod}
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{3}{c}{Native identifiers} & \multicolumn{3}{c}{Least-natural identifiers} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Model & \arm{raw} & \arm{prof} & \arm{kg} & \arm{raw} & \arm{prof} & \arm{kg} \\
+\midrule
+GPT-4.1 agent   & 52.7$\pm$4.6 & 54.0$\pm$0.0 & \textbf{74.7}$\pm$0.6 & 39.7$\pm$2.1 & 40.3$\pm$2.9 & \textbf{76.7}$\pm$0.6 \\
+GPT-6-Sol agent & 71.7$\pm$0.6 & 73.0$\pm$1.0 & \textbf{76.3}$\pm$2.5 & 64.3$\pm$0.6 & 65.3$\pm$1.2 & \textbf{72.3}$\pm$1.5 \\
+\midrule
+\multicolumn{7}{l}{\emph{SNAILS paper (zero-shot, full module schema)}} \\
+GPT-4o          & 65 & -- & -- & 44 & -- & -- \\
+DIN-SQL         & 47 & -- & -- & 29 & -- & -- \\
+Gemini-1.5-Pro  & 34 & -- & -- & 22 & -- & -- \\
+CodeS           & 31 & -- & -- & 9  & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, bar width=9pt, width=0.95\linewidth, height=5.2cm,
+  ymin=0, ymax=90, ylabel={Accuracy (\%)},
+  symbolic x coords={4.1 Native,4.1 Least,6-Sol Native,6-Sol Least},
+  xtick=data, enlarge x limits=0.18,
+  legend style={at={(0.5,1.03)}, anchor=south, legend columns=4, font=\small, draw=none},
+  nodes near coords, nodes near coords style={font=\tiny},
+  every node near coord/.append style={/pgf/number format/fixed,/pgf/number format/precision=0},
+  tick label style={font=\small}
+]
+\addplot[fill=gray!40] coordinates {(4.1 Native,52.7) (4.1 Least,39.7) (6-Sol Native,71.7) (6-Sol Least,64.3)};
+\addplot[fill=blue!35] coordinates {(4.1 Native,54.0) (4.1 Least,40.3) (6-Sol Native,73.0) (6-Sol Least,65.3)};
+\addplot[fill=green!50!black!50] coordinates {(4.1 Native,74.7) (4.1 Least,76.7) (6-Sol Native,76.3) (6-Sol Least,72.3)};
+\legend{\arm{raw}, \arm{prof}, \arm{kg}}
+\end{axis}
+\end{tikzpicture}
+\caption{SNAILS-SBOD agent accuracy by arm. Vendor descriptions (\arm{kg}) erase the gap between native and least-natural identifiers; data profiles (\arm{prof}) do not.}
+\label{fig:sbod}
+\end{figure}
+
+Table~\ref{tab:sbod} and Figure~\ref{fig:sbod} show the central result.
+With SAP's descriptions, the GPT-4.1 agent answers 76.7\% of the least-natural questions---\textbf{37 points above \arm{prof}} ($b_{01}/b_{10}=41/2$, $p=2.2\times10^{-10}$) and \textbf{33 points above the best published result} (GPT-4o, 44\%).
+On native identifiers the gain is 21 points ($24/3$, $p=4.9\times10^{-5}$).
+The naturalness penalty (native minus least) shrinks from +13 points (\arm{raw}) to $-2$ (\arm{kg}): once the meaning of a column is documented, its name no longer matters.
+The stronger GPT-6-Sol is already more robust to opaque names (\arm{raw} least 64.3\%), and descriptions add a smaller but significant 7 points on least ($12/3$, $p=0.035$) and an insignificant 3 points on native.
+
+By contrast, \textbf{data profiles and inferred joins do not help}: \arm{raw}$\to$\arm{prof} is not significant in any SBOD comparison ($p\ge0.22$), nor on the full 503-question SNAILS set (GPT-4.1: native $59.0\to58.3$, least $48.7\to49.9$; GPT-6-Sol: $67.2\to69.0$ and $63.4\to63.4$; all $p\ge0.28$).
+The agent can already obtain value distributions and probe joins with \texttt{run\_sql}; precomputing them saves tool calls but adds little information it cannot discover itself.
+
+Gains are broad across SAP modules: at the least level, GPT-4.1 \arm{kg} improves on \arm{prof} in all nine modules, by +17 (Service) to +64 points (Banking).
+Typical rescued failures are choosing the right table among several plausible ones (e.g., outgoing checks \texttt{OCHO} vs.\ outgoing payments \texttt{OVPM}) and finding a column whose abbreviation hides its meaning (\texttt{I\_num} = number of installments).
+
+\paragraph{Efficiency and failure modes.}
+Descriptions also make the agent cheaper.
+At the least level, GPT-4.1 averages 14.7 tool calls and 98\,s per question with \arm{raw}, 11.0 and 74\,s with \arm{prof}, and 6.4 and 47\,s with \arm{kg} (GPT-6-Sol: 11.5$\to$8.8$\to$5.8 calls).
+Wrong-row-count errors (usually a wrong table or join) fall from 120 to 48 across the three GPT-4.1 runs, and wrong-value errors from 55 to 19.
+
+\subsection{Replicating the zero-shot protocol: descriptions, not join paths}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Zero-shot replication of the SNAILS protocol on SBOD (\%, SNAILS automatic scorer, mean $\pm$ sd over 3 runs). \arm{zs-raw} is the paper's setting; the paper reports 65/44 for an earlier GPT-4o snapshot.}
+\label{tab:zs}
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{3}{c}{Native} & \multicolumn{3}{c}{Least} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Model & \arm{zs-raw} & \arm{zs-desc} & \arm{zs-kg} & \arm{zs-raw} & \arm{zs-desc} & \arm{zs-kg} \\
+\midrule
+GPT-4o    & 57.3$\pm$1.5 & 71.0$\pm$1.0 & 69.3$\pm$2.1 & 42.3$\pm$3.1 & 71.3$\pm$0.6 & 69.7$\pm$0.6 \\
+GPT-4.1   & 61.3$\pm$0.6 & 74.7$\pm$2.5 & 75.0$\pm$1.7 & 47.7$\pm$0.6 & 74.0$\pm$1.0 & 77.0$\pm$2.0 \\
+GPT-6-Sol & 74.0$\pm$1.0 & 79.7$\pm$1.2 & 79.0$\pm$0.0 & 60.3$\pm$3.8 & 78.3$\pm$1.2 & 79.7$\pm$1.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To rule out that the gains are an artifact of our agent, we replicated SNAILS' zero-shot protocol (Table~\ref{tab:zs}).
+Our GPT-4o \arm{zs-raw} reproduces the paper's least-level result (42.3 vs.\ 44) and comes within 8 points on native (57.3 vs.\ 65; the paper used an earlier GPT-4o snapshot and the MS SQL dialect).
+Adding descriptions inline raises least-level accuracy by 18--29 points for every model (e.g., GPT-4o $30/1$, $p=3\times10^{-8}$).
+Adding inferred join paths on top of descriptions changes nothing significant (all $p\ge0.51$).
+Two observations follow.
+First, the description effect is \emph{model- and method-independent}: it appears in a single prompt as well as in an agent.
+Second, with descriptions, zero-shot prompting over a module-sized schema (7--71 tables) is as accurate as the agent; the agent's value lies in navigating schemas too large to fit in a prompt, which is the BEAVER regime.
+
+\subsection{BEAVER, end-to-end setting}
+
+\begin{table}[t]
+\centering
+\small
+\caption{BEAVER 2026, Setting~0, official comparator (\%), official 100-question development sample per split. GPT-6-Sol: mean over 2 runs. Leaderboard entries may be scored on a different (private) set.}
+\label{tab:beaver}
+\begin{tabular}{llccccc}
+\toprule
+Model & Arm & dw & nova & neutron & dw\_real & Avg \\
+\midrule
+GPT-4.1   & \arm{raw}  & 3.0 & 15.0 & 16.0 & 5.0  & 9.8 \\
+GPT-4.1   & \arm{prof} & 3.0 & 14.0 & 13.0 & 10.0 & 10.0 \\
+GPT-6-Sol & \arm{raw}  & 2.5 & 21.5 & 21.0 & 10.5 & 13.9$\pm$0.9 \\
+GPT-6-Sol & \arm{prof} & 4.5 & 21.5 & 21.0 & 9.0  & 14.0$\pm$1.4 \\
+\midrule
+\multicolumn{7}{l}{\emph{Leaderboard / paper (Setting 0)}} \\
+\multicolumn{2}{l}{\#1 Auto-Ontology + Claude-Opus-5.5} & & & & & 14.1 \\
+\multicolumn{2}{l}{ReFoRCE + Claude-Opus-5.5} & & & & & 14.0 \\
+\multicolumn{2}{l}{ReFoRCE (paper, average over LLMs)} & & & & & 9.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:beaver} shows that our unchanged agent, with no BEAVER-specific engineering, reaches 14.0 with GPT-6-Sol, on par with the two leaderboard leaders and above ReFoRCE's published average.
+BEAVER is far harder than SNAILS: dw (data-warehouse questions with long multi-join SQL) stays below 8\% for every arm.
+As on SNAILS, \arm{prof} vs.\ \arm{raw} is not significant (GPT-4.1 $14/13$, $p=1$; GPT-6-Sol $9/7$, $p=0.80$).
+Adding the publisher's data dictionary and documented join keys (\arm{kg}, dw and dw\_real only) also shows no significant effect in any of the three runs (e.g., GPT-4.1 dw 3 vs.\ 3, dw\_real 6 vs.\ 10, $p=0.22$).
+Unlike SAP's dictionary, the warehouse's identifiers are already fairly natural (\texttt{FISCAL\_PERIOD}, \texttt{BUILDING\_NAME\_LONG}); the bottleneck is not knowing what columns mean but knowing \emph{which business rules} a question implies (e.g., what counts as an ``active'' employee) and composing long queries.
+
+\subsection{Usage-mined knowledge on BEAVER}
+
+\begin{table}[t]
+\centering
+\small
+\caption{BEAVER 2026 with usage-mined knowledge (Setting~0 + L3 mined from training pools only; official comparator, \%). \arm{tkS} uses the strict pool and is undefined on nova; its average is over dw, neutron, dw\_real. Usage arms were run once; GPT-6-Sol \arm{prof} is the paired run.}
+\label{tab:tk}
+\begin{tabular}{llccccc|c}
+\toprule
+Model & Split & \arm{prof} & \arm{tkJ} & \arm{tkR} & \arm{tkP} & \arm{tk} & \arm{tkS} \\
+\midrule
+\multirow{5}{*}{GPT-4.1}
+ & dw       & 3.0  & 6.0  & 6.0  & 31.0 & 33.0 & 17.0 \\
+ & nova     & 14.0 & 13.0 & 11.0 & 29.0 & 26.0 & --   \\
+ & neutron  & 13.0 & 14.0 & 15.0 & 38.0 & 43.0 & 21.0 \\
+ & dw\_real & 10.0 & 8.0  & 6.0  & 5.0  & 8.0  & 11.0 \\
+ & \textbf{Avg} & 10.0 & 10.2 & 9.5 & 25.8 & \textbf{27.5} & 16.3 \\
+\midrule
+\multirow{5}{*}{GPT-6-Sol}
+ & dw       & 7.0  & -- & -- & -- & 39.0 & 21.0 \\
+ & nova     & 22.0 & -- & -- & -- & 36.0 & --   \\
+ & neutron  & 22.0 & -- & -- & -- & 45.0 & 32.0 \\
+ & dw\_real & 9.0  & -- & -- & -- & 13.0 & 12.0 \\
+ & \textbf{Avg} & 15.0 & -- & -- & -- & \textbf{33.2} & 21.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Paired tests vs.\ \arm{prof} (exact McNemar; $b_{01}$ = solved only by the arm, $b_{10}$ = solved only by \arm{prof}). Left: all splits pooled ($n=400$; \arm{tkS} $n=300$). Right: dw\_real only ($n=100$).}
+\label{tab:tkstats}
+\begin{tabular}{llrrlrrl}
+\toprule
+& & \multicolumn{3}{c}{All splits} & \multicolumn{3}{c}{dw\_real (real logs)} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Model & Arm & $b_{01}$ & $b_{10}$ & $p$ & $b_{01}$ & $b_{10}$ & $p$ \\
+\midrule
+GPT-4.1 & \arm{tkJ} & 16 & 15 & 1.0 & 4 & 6 & 0.75 \\
+GPT-4.1 & \arm{tkR} & 14 & 16 & 0.86 & 1 & 5 & 0.22 \\
+GPT-4.1 & \arm{tkP} & 74 & 11 & $1.3\times10^{-12}$ & 3 & 8 & 0.23 \\
+GPT-4.1 & \arm{tk}  & 78 & 8  & $1.5\times10^{-15}$ & 2 & 4 & 0.69 \\
+GPT-4.1 & \arm{tkS} & 30 & 7  & $1.9\times10^{-4}$ & 4 & 3 & 1.0 \\
+GPT-6-Sol & \arm{tk}  & 77 & 4 & $1.5\times10^{-18}$ & 5 & 1 & 0.22 \\
+GPT-6-Sol & \arm{tkS} & 31 & 4 & $3.5\times10^{-6}$  & 4 & 1 & 0.38 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Closest-training-question similarity for test questions (token Jaccard).}
+\label{tab:dup}
+\begin{tabular}{lcccc}
+\toprule
+& \multicolumn{2}{c}{Random pool} & \multicolumn{2}{c}{Strict pool} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Split & share $\ge 0.8$ & median max & share $\ge 0.8$ & median max \\
+\midrule
+dw       & 40\% & 0.77 & 5\% & 0.61 \\
+nova     & 11\% & 0.60 & --  & --   \\
+neutron  & 27\% & 0.68 & 0\% & 0.43 \\
+dw\_real & 0\%  & 0.22 & 0\% & 0.22 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Tables~\ref{tab:tk}--\ref{tab:dup} report the usage layer.
+Taken at face value, the full usage layer (\arm{tk}) is a large win: GPT-6-Sol's average rises from 15.0 to 33.2 and GPT-4.1's from 10.0 to 27.5 ($p<10^{-14}$ for both), far above the leaderboard's 14.1.
+By category (GPT-6-Sol), \emph{complex} queries rise from 7.5\% to 30.6\% and \emph{domain-specific complex} queries from 13.0\% to 37.4\%.
+Three further analyses show that this headline is not evidence that the \emph{graph} helps.
+
+\paragraph{The gain is almost entirely example retrieval.}
+The GPT-4.1 ablation isolates components.
+Mined join keys (\arm{tkJ}, 10.2) and mined aliases, values, and business rules (\arm{tkR}, 9.5) are indistinguishable from \arm{prof} (10.0; $p\ge0.86$).
+Three retrieved question--SQL examples (\arm{tkP}) alone reach 25.8, and adding everything else (\arm{tk}) adds only 1.7 points.
+In other words, the structured, graph-shaped parts of the usage layer contribute nothing measurable; what helps is few-shot demonstration, the mechanism of DAIL-SQL~\citep{gao2024dailsql}.
+The rule component is also thin where it matters: the annotation format yields 223 rules on dw but only 8 on nova and 1 on neutron.
+
+\paragraph{The gain tracks template overlap.}
+In the random pool, 40\% of dw test questions and 27\% of neutron test questions have a training question with $\ge0.8$ token overlap (Table~\ref{tab:dup}), reflecting BEAVER's template-based generation of synthetic questions.
+The strict pool removes questions with the same table set; near-duplicates drop to 5\% and 0\%, and the gain roughly halves (GPT-6-Sol on the same 300 questions: \arm{prof} 12.7, \arm{tk} 32.3, \arm{tkS} 21.7; GPT-4.1: 8.7, 28.0, 16.3).
+The strict gain is still significant ($p<2\times10^{-4}$), so structurally similar examples on \emph{other} tables transfer some query idioms; but half of the headline gain requires a training question about the same tables.
+
+\paragraph{No gain on real query logs.}
+dw\_real is the only split whose questions come from real users; its median closest-training similarity is just 0.22.
+There, no usage arm differs significantly from \arm{prof} for either model (Table~\ref{tab:tkstats}, right), and for GPT-4.1 example retrieval is directionally harmful (5 vs.\ 10).
+Retrieved examples that look alike but encode a different intent can mislead the model.
+
+\paragraph{Comparability.}
+All BEAVER numbers are on the public development sample used by the official evaluation scripts, not on the private test set; usage arms additionally use annotations (join keys, column mappings, domain knowledge) that BEAVER exposes only in its oracle Settings~1--2---albeit from \emph{other} questions.
+We therefore do not claim a leaderboard result for \arm{tk}; the Setting-0-clean comparison is \arm{prof} (14.0) against the leaderboard's 14.1.
+
+\subsection{Discussion: what belongs in a semantic layer}
+
+\paragraph{Meaning beats structure.}
+Across both benchmarks and all models, content an agent \emph{cannot} derive by querying the database---what an abbreviated column means, what a business phrase denotes---is what moves accuracy.
+Content it \emph{can} derive---distributions, value lists, inclusion-dependency joins, even join keys used by past queries---does not, at least for agents with SQL access and a 20-turn budget.
+This refines the influential observation of \citet{sequeda2024kgbench}: our results suggest that the ``knowledge'' in a KG matters more than the graph form, and that its most valuable part is human-authored meaning.
+
+\paragraph{Where the value of a semantic layer comes from.}
+For an enterprise, this ranks investments.
+(1)~Import vendor and existing documentation first: it is cheap, high-value, and model-independent (+18 to +37 points on opaque schemas).
+(2)~Curate verified question--SQL examples, but expect benefit mainly for recurring question patterns over the same tables.
+(3)~Automatically profiled structure is a convenience that reduces tool calls (by up to 25\%), not an accuracy lever.
+(4)~Business rules are likely valuable---BEAVER's hardest questions hinge on them---but rules must be complete and precisely matched; the sparse, phrase-matched rules mined here were too thin to help.
+
+\paragraph{Stronger models need less help, not none.}
+GPT-6-Sol halves the opacity penalty without any semantic layer, and its description gain on SBOD is 7 points rather than 37.
+Yet on BEAVER no model exceeds about 15\% without usage knowledge, so better reasoning does not substitute for missing business semantics.
+
+\paragraph{Evaluating usage-mined knowledge needs leakage controls.}
+On benchmarks with template-generated questions, retrieving solved examples from the same public pool can more than double scores while measuring little more than template recall.
+We recommend that results using such knowledge report a table-set-disjoint split, near-duplicate statistics, and results on real query logs, and that benchmark maintainers publish an explicit training split.
+
+\paragraph{Limitations.}
+We evaluate two model families from one provider, a single agent design, and two benchmarks; BEAVER usage arms were run once (baselines twice).
+The vendor-documentation effect is shown for one ERP vendor (SAP); the warehouse dictionary showed no effect, consistent with its already-natural naming, but this is one data point.
+Our join inference is a simple inclusion-dependency heuristic; a stronger discoverer might matter more on schemas without any declared keys.
+BEAVER results are on the public development sample; we have requested evaluation on the private test set.
+Finally, the zero-shot replication matches the SNAILS paper on least-natural identifiers but is 8 points lower on native identifiers, likely because of model snapshot and SQL dialect differences.
+
+%=====================================================================
+\section{Conclusion}
+%=====================================================================
+
+We built a knowledge-graph semantic layer from separable sources---data, vendor documentation, and query history---and served it to a fixed tool-using agent, so that each source's contribution could be measured.
+On SAP Business One with opaque identifiers, vendor descriptions raise accuracy from 40\% to 77\%, remove the identifier-naturalness penalty, and halve agent cost, exceeding the best published result by 33 points; a zero-shot replication confirms that descriptions, not join paths, are responsible.
+Automatically derived profiles and joins never produce a significant gain.
+On BEAVER, the same agent matches the top end-to-end leaderboard score; mined usage knowledge more than doubles it, but the gain is almost entirely retrieved examples, halves under a table-disjoint split, and vanishes on real query logs.
+Semantic layers for LLM text-to-SQL should therefore prioritize human-authored meaning---descriptions, precise business rules, and verified examples---over structure that the model can discover for itself, and their evaluation must control for train--test template overlap.
+Future work includes evaluation on BEAVER's private test set, richer rule extraction and rule-aware query planning, near-duplicate-filtered retrieval, and additional ERP vendors and model families.
+
+\paragraph{Reproducibility.}
+All benchmarks used are public.
+Code, setup scripts, and the generated result reports are available at \url{https://github.com/aeroabir/semantic-layer-text2sql}; benchmark data must be obtained from the original sources under their respective terms.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
