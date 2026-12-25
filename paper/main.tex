@@ -43,8 +43,8 @@ Yet semantic layers can be assembled from very different sources, and it is uncl
 We compile a KG semantic layer offline from three sources---(i)~the data itself (column profiles, value vocabularies, joins inferred from inclusion dependencies), (ii)~vendor-shipped documentation (data dictionaries), and (iii)~annotated historical queries (join usage, business-term rules, solved examples)---and serve it to a single tool-using agent through a fixed set of tools, so that controlled arms isolate the contribution of each source.
 On the SAP Business One database of SNAILS (2{,}588 tables), vendor descriptions raise GPT-4.1 agent accuracy from 40\% to 77\% under the least-natural identifiers ($p<10^{-9}$), remove the identifier-naturalness penalty for GPT-4.1 (and shrink it for GPT-6-Sol), and cut tool calls by 57\% relative to the bare schema, exceeding the best published result on these questions (44\%) by 33 points; a zero-shot replication of the original protocol shows that descriptions, not join paths, carry the gain.
 Data-derived profiles alone yield no significant improvement on any benchmark.
-On BEAVER (2026 release, end-to-end setting) our agent scores 14.0 (mean of two runs; a single 400-question run has a 95\% CI of about $\pm$3.5 points) on the official development sample, similar in magnitude to the top leaderboard entry (14.1), although leaderboard scores are computed on a private test set and are not directly comparable.
-Knowledge mined from the 7{,}557 remaining public questions more than doubles accuracy (15.0$\to$33.2), but an ablation shows the gain is driven almost entirely by retrieved solved examples, halves when training questions that share a table set with a test question are removed, and is not detectable on real query logs (where all arms score near the floor).
+On BEAVER (2026 release, end-to-end setting) our agent scores 13.8 (mean of five runs, sd 0.9; a single 400-question run has a 95\% CI of about $\pm$3.5 points) on the official development sample, similar in magnitude to the top leaderboard entry (14.1), although leaderboard scores are computed on a private test set and are not directly comparable.
+Knowledge mined from the 7{,}557 remaining public questions more than doubles accuracy (13.8$\to$33.2, five runs each), but an ablation shows the gain is driven almost entirely by retrieved solved examples, halves when training questions that share a table set with a test question are removed, and is small and not significant after multiplicity correction on real query logs (where all arms score near the floor).
 We conclude that a semantic layer's value lies in human-authored \emph{meaning}---descriptions and verified examples---rather than in structure recoverable from the data, and we propose leakage controls for evaluating usage-mined knowledge.
 \end{abstract}
 
@@ -277,9 +277,10 @@ We also ran the May-2025 public version (dw and a second database, nw, full deve
 
 \paragraph{Models and statistics.}
 We use two OpenAI models through an API: GPT-4.1 and GPT-6-Sol (reasoning effort \emph{none}); the zero-shot replication additionally uses GPT-4o (2024-11-20).
-On SBOD each configuration is run three times and we report mean $\pm$ standard deviation.
-On BEAVER, GPT-6-Sol's \arm{raw}/\arm{prof}/\arm{kg} arms were run twice; GPT-4.1's arms, all usage arms, and the full-503 SNAILS runs were run once.
-Paired comparisons use the exact McNemar test~\citep{mcnemar1947} on per-question outcomes (on SBOD, the majority vote over runs); we report $b_{01}$/$b_{10}$, the number of questions only the second/first arm solves.
+On SBOD, GPT-4.1 configurations were run three times and GPT-6-Sol configurations five times with the final harness code (an additional earlier GPT-6-Sol run with an older harness is excluded; see below); we report mean $\pm$ standard deviation.
+On BEAVER, all GPT-6-Sol arms (\arm{raw}/\arm{prof}/\arm{kg} and the usage arms \arm{tk}/\arm{tkS}) were run five times; GPT-4.1's arms and the full-503 SNAILS runs were run once.
+Paired comparisons use the exact McNemar test~\citep{mcnemar1947} on per-question outcomes (with repeated runs, the majority vote over runs); we report $b_{01}$/$b_{10}$, the number of questions only the second/first arm solves.
+For GPT-6-Sol we also report a paired sign-flip permutation test on per-question success rates averaged over the five runs, with a bootstrap 95\% CI of the mean difference; it uses every run rather than a majority vote and is therefore more sensitive.
 We report unadjusted $p$-values; where noted we also apply a Holm correction over the 12 SBOD agent comparisons (2 models $\times$ 2 levels $\times$ 3 arm pairs).
 With 100 questions per cell, a 95\% Wilson interval spans roughly $\pm$8--10 points, so differences below about 10 points should be read as indicative.
 Agent runs are fully parallel; transient API failures were retried.
@@ -288,7 +289,8 @@ Every reported run finished without unrecovered errors except one May-2025 BEAVE
 \paragraph{Code versions.}
 Two small agent-harness edits were made while runs were in progress: the SNAILS agent was modified after the first of three SBOD runs had started, and the BEAVER agent was modified during the GPT-4.1 usage-arm run.
 The scripts were not under version control at the time, so the run-1 SBOD results and the GPT-4.1 BEAVER usage-arm results come from a slightly different harness version than the remaining runs.
-Restricting SBOD to the second and third runs (which used the final code) leaves every conclusion unchanged (\S\ref{sec:sbod}); the BEAVER usage run was not repeated.
+For GPT-4.1, restricting SBOD to the second and third runs (which used the final code) leaves every conclusion unchanged (\S\ref{sec:sbod}); for GPT-6-Sol, run~1 is excluded and all SBOD numbers come from five final-code runs.
+Three of the five GPT-6-Sol BEAVER baseline runs and four of its five usage runs were made later with the final code; they agree with the earlier runs within run-to-run variation (4-split \arm{prof} average 13.0--14.3 vs.\ 15.0 and 13.0; \arm{tk} 32.8--34.0 vs.\ 33.3).
 
 %=====================================================================
 \section{Results and Discussion}
@@ -301,7 +303,7 @@ Restricting SBOD to the second and third runs (which used the final code) leaves
 \begin{table}[t]
 \centering
 \small
-\caption{SNAILS-SBOD agent accuracy (\%, SNAILS automatic scorer; mean $\pm$ sd over 3 runs; 100 questions). Paper rows are the SNAILS authors' zero-shot results on the same questions.}
+\caption{SNAILS-SBOD agent accuracy (\%, SNAILS automatic scorer; mean $\pm$ sd over 3 runs for GPT-4.1 and 5 final-code runs for GPT-6-Sol; 100 questions). Paper rows are the SNAILS authors' zero-shot results on the same questions.}
 \label{tab:sbod}
 \begin{tabular}{lcccccc}
 \toprule
@@ -310,7 +312,7 @@ Restricting SBOD to the second and third runs (which used the final code) leaves
 Model & \arm{raw} & \arm{prof} & \arm{kg} & \arm{raw} & \arm{prof} & \arm{kg} \\
 \midrule
 GPT-4.1 agent   & 52.7$\pm$4.6 & 54.0$\pm$0.0 & \textbf{74.7}$\pm$0.6 & 39.7$\pm$2.1 & 40.3$\pm$2.9 & \textbf{76.7}$\pm$0.6 \\
-GPT-6-Sol agent & 71.7$\pm$0.6 & 73.0$\pm$1.0 & \textbf{76.3}$\pm$2.5 & 64.3$\pm$0.6 & 65.3$\pm$1.2 & \textbf{72.3}$\pm$1.5 \\
+GPT-6-Sol agent & 70.8$\pm$0.8 & 72.6$\pm$1.1 & \textbf{76.4}$\pm$2.1 & 65.2$\pm$2.4 & 65.2$\pm$2.9 & \textbf{74.2}$\pm$1.5 \\
 \midrule
 \multicolumn{7}{l}{\emph{SNAILS paper (zero-shot, full module schema)}} \\
 GPT-4o          & 65 & -- & -- & 44 & -- & -- \\
@@ -334,9 +336,9 @@ CodeS           & 31 & -- & -- & 9  & -- & -- \\
   every node near coord/.append style={/pgf/number format/fixed,/pgf/number format/precision=0},
   tick label style={font=\small}
 ]
-\addplot[fill=gray!40] coordinates {(4.1 Native,52.7) (4.1 Least,39.7) (6-Sol Native,71.7) (6-Sol Least,64.3)};
-\addplot[fill=blue!35] coordinates {(4.1 Native,54.0) (4.1 Least,40.3) (6-Sol Native,73.0) (6-Sol Least,65.3)};
-\addplot[fill=green!50!black!50] coordinates {(4.1 Native,74.7) (4.1 Least,76.7) (6-Sol Native,76.3) (6-Sol Least,72.3)};
+\addplot[fill=gray!40] coordinates {(4.1 Native,52.7) (4.1 Least,39.7) (6-Sol Native,70.8) (6-Sol Least,65.2)};
+\addplot[fill=blue!35] coordinates {(4.1 Native,54.0) (4.1 Least,40.3) (6-Sol Native,72.6) (6-Sol Least,65.2)};
+\addplot[fill=green!50!black!50] coordinates {(4.1 Native,74.7) (4.1 Least,76.7) (6-Sol Native,76.4) (6-Sol Least,74.2)};
 \legend{\arm{raw}, \arm{prof}, \arm{kg}}
 \end{axis}
 \end{tikzpicture}
@@ -349,10 +351,11 @@ With SAP's descriptions, the GPT-4.1 agent answers 76.7\% of the least-natural q
 On native identifiers the gain is 21 points ($25/4$, $p=1.0\times10^{-4}$).
 Both remain significant after Holm correction over the 12 SBOD comparisons (adjusted $p=4.5\times10^{-9}$ and $9.3\times10^{-4}$).
 For GPT-4.1 the naturalness penalty (native minus least) shrinks from +13 points (\arm{raw}) to $-2$ (\arm{kg}): once the meaning of a column is documented, its name no longer matters.
-The stronger GPT-6-Sol is already more robust to opaque names (\arm{raw} least 64.3\%); descriptions add 7 points on least ($12/4$, $p=0.077$; \arm{raw}$\to$\arm{kg} $13/3$, $p=0.021$, not significant after Holm correction) and an insignificant 3 points on native, and a 4-point native--least gap remains (76.3 vs.\ 72.3).
-Restricting to the second and third runs, which used the final harness code, gives the same picture: GPT-4.1 least \arm{prof}$\to$\arm{kg} is $39/4$ and $36/1$ ($p\le3\times10^{-8}$ in each run), native $26/6$ and $24/3$ ($p\le5\times10^{-4}$), while GPT-6-Sol least is $11/5$ ($p=0.21$) and $14/4$ ($p=0.031$).
+The stronger GPT-6-Sol is already more robust to opaque names (\arm{raw} least 65.2\%).
+Averaged over its five runs, descriptions add 9.0 points on least over \arm{prof} (paired permutation test $p=0.001$, bootstrap 95\% CI $+4.0$ to $+14.6$; the coarser majority-vote McNemar gives $9/1$, $p=0.021$, Holm-adjusted $0.15$) and 9.0 points over \arm{raw} ($12/1$, $p=0.0034$, Holm-adjusted $0.027$), but an insignificant 3.8 points on native ($5/2$, $p=0.45$); a 2-point native--least gap remains (76.4 vs.\ 74.2).
+For GPT-4.1, restricting to the second and third runs, which used the final harness code, gives the same picture: least \arm{prof}$\to$\arm{kg} is $39/4$ and $36/1$ ($p\le3\times10^{-8}$ in each run), native $26/6$ and $24/3$ ($p\le5\times10^{-4}$).
 
-By contrast, \textbf{data profiles and inferred joins do not help}: \arm{raw}$\to$\arm{prof} is not significant in any SBOD comparison ($p\ge0.22$), nor on the full 503-question SNAILS set (single run per model, our execution-match scorer; GPT-4.1: native $59.0\to58.3$, least $48.7\to49.9$; GPT-6-Sol: $67.2\to69.0$ and $63.4\to63.4$; all $p\ge0.28$).
+By contrast, \textbf{data profiles and inferred joins do not help}: \arm{raw}$\to$\arm{prof} is not significant in any SBOD comparison ($p\ge0.12$), nor on the full 503-question SNAILS set (single run per model, our execution-match scorer; GPT-4.1: native $59.0\to58.3$, least $48.7\to49.9$; GPT-6-Sol: $67.2\to69.0$ and $63.4\to63.4$; all $p\ge0.28$).
 The agent can already obtain value distributions and probe joins with \texttt{run\_sql}; precomputing them saves tool calls but adds little information it cannot discover itself.
 
 Gains are broad across SAP modules: at the least level, GPT-4.1 \arm{kg} improves on \arm{prof} in all nine modules, by +13 (Service) to +63 points (Banking).
@@ -360,7 +363,7 @@ Typical rescued failures are choosing the right table among several plausible on
 
 \paragraph{Efficiency and failure modes.}
 Descriptions also make the agent cheaper.
-At the least level, GPT-4.1 averages 14.7 tool calls and 98\,s per question with \arm{raw}, 11.0 and 74\,s with \arm{prof}, and 6.4 and 47\,s with \arm{kg}, i.e., 57\% fewer calls than \arm{raw} (GPT-6-Sol: 11.5$\to$8.8$\to$5.8 calls).
+At the least level, GPT-4.1 averages 14.7 tool calls and 98\,s per question with \arm{raw}, 11.0 and 74\,s with \arm{prof}, and 6.4 and 47\,s with \arm{kg}, i.e., 57\% fewer calls than \arm{raw} (GPT-6-Sol: 11.2$\to$8.8$\to$5.7 calls).
 Wrong-row-count errors (usually a wrong table or join) fall from 120 to 48 across the three GPT-4.1 runs, and wrong-value errors from 55 to 19.
 
 \subsection{Replicating the zero-shot protocol: descriptions, not join paths}
@@ -397,7 +400,7 @@ Second, with descriptions, zero-shot prompting over a module-sized schema (7--71
 \begin{table}[t]
 \centering
 \small
-\caption{BEAVER 2026, Setting~0, official comparator (\%), official 100-question development sample per split. GPT-6-Sol: mean over 2 runs. Leaderboard entries may be scored on a different (private) set.}
+\caption{BEAVER 2026, Setting~0, official comparator (\%), official 100-question development sample per split. GPT-6-Sol: mean over 5 runs ($\pm$ sd of the 4-split average). Leaderboard entries may be scored on a different (private) set.}
 \label{tab:beaver}
 \begin{tabular}{llccccc}
 \toprule
@@ -405,8 +408,8 @@ Model & Arm & dw & nova & neutron & dw\_real & Avg \\
 \midrule
 GPT-4.1   & \arm{raw}  & 3.0 & 15.0 & 16.0 & 5.0  & 9.8 \\
 GPT-4.1   & \arm{prof} & 3.0 & 14.0 & 13.0 & 10.0 & 10.0 \\
-GPT-6-Sol & \arm{raw}  & 2.5 & 21.5 & 21.0 & 10.5 & 13.9$\pm$0.9 \\
-GPT-6-Sol & \arm{prof} & 4.5 & 21.5 & 21.0 & 9.0  & 14.0$\pm$1.4 \\
+GPT-6-Sol & \arm{raw}  & 1.8 & 20.8 & 21.0 & 10.2 & 13.5$\pm$0.6 \\
+GPT-6-Sol & \arm{prof} & 4.4 & 21.2 & 20.6 & 9.0  & 13.8$\pm$0.9 \\
 \midrule
 \multicolumn{7}{l}{\emph{Leaderboard / paper (Setting 0)}} \\
 \multicolumn{2}{l}{\#1 Auto-Ontology + Claude-Opus-5.5} & & & & & 14.1 \\
@@ -416,12 +419,12 @@ GPT-6-Sol & \arm{prof} & 4.5 & 21.5 & 21.0 & 9.0  & 14.0$\pm$1.4 \\
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:beaver} shows that our unchanged agent, with no BEAVER-specific engineering, reaches 14.0 with GPT-6-Sol, similar in magnitude to the two leaderboard leaders and above the ReFoRCE average reported in the BEAVER paper; because the leaderboard is scored on a private test set and our single-run 95\% interval is about $\pm$3.5 points, this is a sanity check rather than a ranking.
+Table~\ref{tab:beaver} shows that our unchanged agent, with no BEAVER-specific engineering, reaches 13.8 with GPT-6-Sol (five-run sd 0.9), similar in magnitude to the two leaderboard leaders and above the ReFoRCE average reported in the BEAVER paper; because the leaderboard is scored on a private test set and our single-run 95\% interval is about $\pm$3.5 points, this is a sanity check rather than a ranking.
 BEAVER is far harder than SNAILS: dw (data-warehouse questions with long multi-join SQL) stays below 8\% for every arm.
-As on SNAILS, \arm{prof} vs.\ \arm{raw} is not significant (GPT-4.1 $14/13$, $p=1$; GPT-6-Sol $9/7$, $p=0.80$ and $6/7$, $p=1$ in the two runs).
-Adding the publisher's data dictionary and documented join keys (\arm{kg}, dw and dw\_real only) also shows no significant effect in any of the three runs (e.g., GPT-4.1 dw 3 vs.\ 3, dw\_real 6 vs.\ 10, $p=0.22$).
-dw\_real scores should be read with care: 14 of its gold queries return no rows, and the official comparator counts an empty prediction as correct, which accounts for 3--6 of each arm's correct answers.
-Excluding these 14 questions, every arm in every run scores between 1 and 7 of 86 (e.g., GPT-4.1 \arm{raw}/\arm{prof}/\arm{kg} 1/5/2; GPT-6-Sol \arm{tk} 7), so no arm separates on real query logs.
+As on SNAILS, \arm{prof} vs.\ \arm{raw} is not significant (GPT-4.1 $14/13$, $p=1$; GPT-6-Sol majority vote over five runs $6/5$, $p=1$).
+Adding the publisher's data dictionary and documented join keys (\arm{kg}, dw and dw\_real only) also shows no significant effect (GPT-4.1 dw 3 vs.\ 3, dw\_real 6 vs.\ 10, $p=0.22$; GPT-6-Sol five-run means 4.6 vs.\ 4.4 on dw and 9.6 vs.\ 9.0 on dw\_real, majority vote $2/2$, $p=1$).
+dw\_real scores should be read with care: 14 of its gold queries return no rows, and the official comparator counts an empty prediction as correct, which accounts for 3--7 of each arm's correct answers.
+Excluding these 14 questions, every arm in every run scores between 1 and 8 of 86 (e.g., GPT-4.1 \arm{raw}/\arm{prof}/\arm{kg} 1/5/2; GPT-6-Sol \arm{prof} 2--3, \arm{tk} 6--8), so all arms remain near the floor on real query logs.
 Unlike SAP's dictionary, the warehouse's identifiers are already fairly natural (\texttt{FISCAL\_PERIOD}, \texttt{BUILDING\_NAME\_LONG}); the bottleneck is not knowing what columns mean but knowing \emph{which business rules} a question implies (e.g., what counts as an ``active'' employee) and composing long queries.
 
 \subsection{Usage-mined knowledge on BEAVER}
@@ -429,7 +432,7 @@ Unlike SAP's dictionary, the warehouse's identifiers are already fairly natural 
 \begin{table}[t]
 \centering
 \small
-\caption{BEAVER 2026 with usage-mined knowledge (Setting~0 + L3 mined from training pools only; official comparator, \%). \arm{tkS} uses the strict pool and is undefined on nova; its average is over dw, neutron, dw\_real. Usage arms were run once; GPT-6-Sol \arm{prof} is the paired run.}
+\caption{BEAVER 2026 with usage-mined knowledge (Setting~0 + L3 mined from training pools only; official comparator, \%). \arm{tkS} uses the strict pool and is undefined on nova; its average is over dw, neutron, dw\_real. GPT-4.1 usage arms were run once (\arm{prof} is the paired run); GPT-6-Sol values are means over five runs (\arm{prof} from the five baseline runs of Table~\ref{tab:beaver}).}
 \label{tab:tk}
 \begin{tabular}{llccccc|c}
 \toprule
@@ -443,11 +446,11 @@ Model & Split & \arm{prof} & \arm{tkJ} & \arm{tkR} & \arm{tkP} & \arm{tk} & \arm
  & \textbf{Avg} & 10.0 & 10.2 & 9.5 & 25.8 & \textbf{27.5} & 16.3 \\
 \midrule
 \multirow{5}{*}{GPT-6-Sol}
- & dw       & 7.0  & -- & -- & -- & 39.0 & 21.0 \\
- & nova     & 22.0 & -- & -- & -- & 36.0 & --   \\
- & neutron  & 22.0 & -- & -- & -- & 45.0 & 32.0 \\
- & dw\_real & 9.0  & -- & -- & -- & 13.0 & 12.0 \\
- & \textbf{Avg} & 15.0 & -- & -- & -- & \textbf{33.2} & 21.7 \\
+ & dw       & 4.4  & -- & -- & -- & 39.4 & 21.4 \\
+ & nova     & 21.2 & -- & -- & -- & 37.0 & --   \\
+ & neutron  & 20.6 & -- & -- & -- & 43.6 & 29.2 \\
+ & dw\_real & 9.0  & -- & -- & -- & 13.0 & 11.6 \\
+ & \textbf{Avg} & 13.8 & -- & -- & -- & \textbf{33.2} & 20.7 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -455,7 +458,7 @@ Model & Split & \arm{prof} & \arm{tkJ} & \arm{tkR} & \arm{tkP} & \arm{tk} & \arm
 \begin{table}[t]
 \centering
 \small
-\caption{Paired tests vs.\ \arm{prof} (exact McNemar; $b_{01}$ = solved only by the arm, $b_{10}$ = solved only by \arm{prof}). Left: all splits pooled ($n=400$; \arm{tkS} $n=300$). Right: dw\_real only ($n=100$).}
+\caption{Paired tests vs.\ \arm{prof} (exact McNemar; $b_{01}$ = solved only by the arm, $b_{10}$ = solved only by \arm{prof}; GPT-6-Sol: majority vote over five runs per arm). Left: all splits pooled ($n=400$; \arm{tkS} $n=300$). Right: dw\_real only ($n=100$).}
 \label{tab:tkstats}
 \begin{tabular}{llrrlrrl}
 \toprule
@@ -468,8 +471,8 @@ GPT-4.1 & \arm{tkR} & 14 & 16 & 0.86 & 1 & 5 & 0.22 \\
 GPT-4.1 & \arm{tkP} & 74 & 11 & $1.3\times10^{-12}$ & 3 & 8 & 0.23 \\
 GPT-4.1 & \arm{tk}  & 78 & 8  & $1.5\times10^{-15}$ & 2 & 4 & 0.69 \\
 GPT-4.1 & \arm{tkS} & 30 & 7  & $1.9\times10^{-4}$ & 4 & 3 & 1.0 \\
-GPT-6-Sol & \arm{tk}  & 77 & 4 & $1.5\times10^{-18}$ & 5 & 1 & 0.22 \\
-GPT-6-Sol & \arm{tkS} & 31 & 4 & $3.5\times10^{-6}$  & 4 & 1 & 0.38 \\
+GPT-6-Sol & \arm{tk}  & 82 & 1 & $1.7\times10^{-23}$ & 4 & 1 & 0.38 \\
+GPT-6-Sol & \arm{tkS} & 30 & 1 & $3.0\times10^{-8}$  & 4 & 1 & 0.38 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -494,8 +497,8 @@ dw\_real & 0\%  & 0.22 & 0\% & 0.22 \\
 \end{table}
 
 Tables~\ref{tab:tk}--\ref{tab:dup} report the usage layer.
-Taken at face value, the full usage layer (\arm{tk}) is a large win: GPT-6-Sol's average rises from 15.0 to 33.2 (95\% Wilson interval of the pooled 400 questions 11.8--18.8 vs.\ 28.8--38.0) and GPT-4.1's from 10.0 to 27.5 (7.4--13.3 vs.\ 23.4--32.1; $p<10^{-14}$ for both, robust to any multiplicity correction), far above the leaderboard's 14.1.
-By category (GPT-6-Sol), \emph{complex} queries rise from 7.5\% to 30.6\% and \emph{domain-specific complex} queries from 13.0\% to 37.4\%.
+Taken at face value, the full usage layer (\arm{tk}) is a large win: GPT-6-Sol's average rises from 13.8 to 33.2 (five-run means; majority-vote 95\% Wilson intervals of the pooled 400 questions 10.5--17.2 vs.\ 29.3--38.5) and GPT-4.1's from 10.0 to 27.5 (7.4--13.3 vs.\ 23.4--32.1; $p<10^{-14}$ for both, robust to any multiplicity correction), far above the leaderboard's 14.1.
+By category (GPT-6-Sol, five-run means), \emph{complex} queries rise from 7.3\% to 30.0\% and \emph{domain-specific complex} queries from 10.5\% to 38.2\%.
 Three further analyses show that this headline is not evidence that the \emph{graph} helps.
 
 \paragraph{The gain is almost entirely example retrieval.}
@@ -507,18 +510,19 @@ The rule component is also thin where it matters: the annotation format yields 2
 
 \paragraph{The gain tracks template overlap.}
 In the random pool, 40\% of dw test questions and 27\% of neutron test questions have a training question with $\ge0.8$ token overlap (Table~\ref{tab:dup}), reflecting BEAVER's template-based generation of synthetic questions.
-The random pool even contains four test questions verbatim (two on dw, two on neutron) and four neutron test questions whose gold SQL appears verbatim; GPT-4.1 \arm{tk} solves all four of the latter (GPT-6-Sol \arm{prof}: two).
-The strict pool removes these exact duplicates along with every other question with the same table set; near-duplicates drop to 5\% and 0\%, and the gain roughly halves (GPT-6-Sol on the same 300 questions: \arm{prof} 12.7, \arm{tk} 32.3, \arm{tkS} 21.7; GPT-4.1: 8.7, 28.0, 16.3).
+The random pool even contains four test questions verbatim (two on dw, two on neutron) and four neutron test questions whose gold SQL appears verbatim; GPT-4.1 \arm{tk} solves all four of the latter (GPT-6-Sol \arm{prof}, first run: two).
+The strict pool removes these exact duplicates along with every other question with the same table set; near-duplicates drop to 5\% and 0\%, and the gain roughly halves (GPT-6-Sol five-run means on the same 300 questions: \arm{prof} 11.3, \arm{tk} 32.0, \arm{tkS} 20.7; GPT-4.1: 8.7, 28.0, 16.3).
 The strict gain is still significant ($p<2\times10^{-4}$), so structurally similar examples on \emph{other} tables transfer some query idioms; but half of the headline gain requires a training question about the same tables.
 
-\paragraph{No gain on real query logs.}
+\paragraph{Little gain on real query logs.}
 dw\_real is the only split whose questions come from real users; its median closest-training similarity is just 0.22.
-There, no usage arm differs significantly from \arm{prof} for either model (Table~\ref{tab:tkstats}, right), and for GPT-4.1 example retrieval is directionally harmful (5 vs.\ 10).
-Retrieved examples that look alike but encode a different intent can mislead the model.
+There, no usage arm differs significantly from \arm{prof} under McNemar for either model (Table~\ref{tab:tkstats}, right), and for GPT-4.1 example retrieval is directionally harmful (5 vs.\ 10).
+Averaging GPT-6-Sol over five runs exposes a small gain for \arm{tk} (13.0 vs.\ 9.0; paired permutation $p=0.037$, bootstrap 95\% CI $+0.8$ to $+8.0$) that does not survive correction for the 19 GPT-6-Sol BEAVER comparisons (Holm-adjusted $p=0.34$); \arm{tkS} gains 2.6 points ($p=0.20$).
+Even at best, the real-log gain is an order of magnitude smaller than on the templated splits; retrieved examples that look alike but encode a different intent can mislead the model.
 
 \paragraph{Comparability.}
 All BEAVER numbers are on the public development sample used by the official evaluation scripts, not on the private test set; usage arms additionally use annotations (join keys, column mappings, domain knowledge) that BEAVER exposes only in its oracle Settings~1--2---albeit from \emph{other} questions.
-We therefore do not claim a leaderboard result for \arm{tk}; the Setting-0-clean comparison is \arm{prof} (14.0) against the leaderboard's 14.1.
+We therefore do not claim a leaderboard result for \arm{tk}; the Setting-0-clean comparison is \arm{prof} (13.8) against the leaderboard's 14.1.
 
 \subsection{Discussion: what belongs in a semantic layer}
 
@@ -529,13 +533,13 @@ This refines the influential observation of \citet{sequeda2024kgbench}: our resu
 
 \paragraph{Where the value of a semantic layer comes from.}
 For an enterprise, this ranks investments.
-(1)~Import vendor and existing documentation first: it is cheap, high-value, and model-independent in direction (+7 to +37 points on opaque schemas, depending on model and protocol).
+(1)~Import vendor and existing documentation first: it is cheap, high-value, and model-independent in direction (+9 to +37 points on opaque schemas, depending on model and protocol).
 (2)~Curate verified question--SQL examples, but expect benefit mainly for recurring question patterns over the same tables.
 (3)~Automatically profiled structure is a convenience that reduces tool calls (by up to 25\%), not an accuracy lever.
 (4)~Business rules are likely valuable---BEAVER's hardest questions hinge on them---but rules must be complete and precisely matched; the sparse, phrase-matched rules mined here were too thin to help.
 
 \paragraph{Stronger models need less help, not none.}
-GPT-6-Sol halves the opacity penalty without any semantic layer, and its description gain on SBOD is 7 points rather than 37.
+GPT-6-Sol halves the opacity penalty without any semantic layer, and its description gain on SBOD is 9 points rather than 37.
 Yet on BEAVER no model exceeds about 15\% without usage knowledge, so better reasoning does not substitute for missing business semantics.
 
 \paragraph{Evaluating usage-mined knowledge needs leakage controls.}
@@ -543,8 +547,8 @@ On benchmarks with template-generated questions, retrieving solved examples from
 We recommend that results using such knowledge report a table-set-disjoint split, near-duplicate statistics, and results on real query logs, and that benchmark maintainers publish an explicit training split.
 
 \paragraph{Limitations.}
-We evaluate two model families from one provider, a single agent design, and two benchmarks; BEAVER usage arms and all GPT-4.1 BEAVER arms were run once (GPT-6-Sol baselines twice), and with 100 questions per split most per-split differences are within sampling noise.
-dw\_real accuracy is close to the floor and partly driven by empty-gold matches (\S\ref{sec:results}), so our negative result on real logs is weak evidence of absence rather than evidence of harm.
+We evaluate two model families from one provider, a single agent design, and two benchmarks; all GPT-4.1 BEAVER arms (baseline and usage) were run once (GPT-6-Sol arms five times), and with 100 questions per split most per-split differences are within sampling noise.
+dw\_real accuracy is close to the floor and partly driven by empty-gold matches (\S\ref{sec:results}), so our real-log result (a small gain that is not significant after correction) is weak evidence either way.
 Some runs used an earlier version of the harness scripts (see Setup).
 The vendor-documentation effect is shown for one ERP vendor (SAP); the warehouse dictionary showed no effect, consistent with its already-natural naming, but this is one data point.
 Our join inference is a simple inclusion-dependency heuristic; a stronger discoverer might matter more on schemas without any declared keys.
@@ -558,7 +562,7 @@ Finally, the zero-shot replication matches the SNAILS paper on least-natural ide
 We built a knowledge-graph semantic layer from separable sources---data, vendor documentation, and query history---and served it to a fixed tool-using agent, so that each source's contribution could be measured.
 On SAP Business One with opaque identifiers, vendor descriptions raise GPT-4.1 accuracy from 40\% to 77\%, remove the identifier-naturalness penalty for GPT-4.1 (and reduce it for GPT-6-Sol), and cut agent tool calls by more than half, exceeding the best published result by 33 points; a zero-shot replication confirms that descriptions, not join paths, are responsible.
 Automatically derived profiles and joins never produce a significant gain.
-On BEAVER, the same agent scores similarly to the top end-to-end leaderboard entry on the public development sample; mined usage knowledge more than doubles it, but the gain is almost entirely retrieved examples, halves under a table-disjoint split, and is not detectable on real query logs.
+On BEAVER, the same agent scores similarly to the top end-to-end leaderboard entry on the public development sample; mined usage knowledge more than doubles it, but the gain is almost entirely retrieved examples, halves under a table-disjoint split, and is small and not significant after correction on real query logs.
 Semantic layers for LLM text-to-SQL should therefore prioritize human-authored meaning---descriptions, precise business rules, and verified examples---over structure that the model can discover for itself, and their evaluation must control for train--test template overlap.
 Future work includes evaluation on BEAVER's private test set, richer rule extraction and rule-aware query planning, near-duplicate-filtered retrieval, and additional ERP vendors and model families.
 

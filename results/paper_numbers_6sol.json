@@ -1,0 +1,280 @@
+{
+ "sbod|gpt-4.1|native|raw|maj_wilson": [
+  40.4,
+  59.6
+ ],
+ "sbod|gpt-4.1|native|prof|maj_wilson": [
+  43.3,
+  62.5
+ ],
+ "sbod|gpt-4.1|native|kg|maj_wilson": [
+  64.6,
+  81.6
+ ],
+ "sbod|gpt-4.1|native|raw->prof": [
+  14,
+  11,
+  0.6900379657745361,
+  1.0
+ ],
+ "sbod|gpt-4.1|native|prof->kg": [
+  25,
+  4,
+  0.00010371580719947815,
+  0.0009334422647953033
+ ],
+ "sbod|gpt-4.1|native|raw->kg": [
+  27,
+  3,
+  8.430331945419312e-06,
+  8.430331945419312e-05
+ ],
+ "sbod|gpt-4.1|least|raw|maj_wilson": [
+  28.2,
+  46.8
+ ],
+ "sbod|gpt-4.1|least|prof|maj_wilson": [
+  31.9,
+  50.8
+ ],
+ "sbod|gpt-4.1|least|kg|maj_wilson": [
+  70.0,
+  85.8
+ ],
+ "sbod|gpt-4.1|least|raw->prof": [
+  15,
+  11,
+  0.557197093963623,
+  1.0
+ ],
+ "sbod|gpt-4.1|least|prof->kg": [
+  40,
+  2,
+  4.1109160520136356e-10,
+  4.522007657214999e-09
+ ],
+ "sbod|gpt-4.1|least|raw->kg": [
+  43,
+  1,
+  5.115907697472721e-12,
+  6.139089236967266e-11
+ ],
+ "sbod|gpt-4.1|native|prof|calls": 7.77524893314367,
+ "sbod|gpt-4.1|native|raw|calls": 9.02275960170697,
+ "sbod|gpt-4.1|least|raw|calls": 12.84068278805121,
+ "sbod|gpt-4.1|least|prof|calls": 9.793741109530583,
+ "sbod|gpt-4.1|native|kg|calls": 6.6,
+ "sbod|gpt-4.1|least|kg|calls": 6.37,
+ "sbod|gpt-6-sol|native|raw|maj_wilson": [
+  61.5,
+  79.0
+ ],
+ "sbod|gpt-6-sol|native|prof|maj_wilson": [
+  65.7,
+  82.5
+ ],
+ "sbod|gpt-6-sol|native|kg|maj_wilson": [
+  68.9,
+  85.0
+ ],
+ "sbod|gpt-6-sol|native|raw->prof": [
+  4,
+  0,
+  0.125,
+  0.625
+ ],
+ "sbod|gpt-6-sol|native|prof->kg": [
+  5,
+  2,
+  0.453125,
+  1.0
+ ],
+ "sbod|gpt-6-sol|native|raw->kg": [
+  8,
+  1,
+  0.0390625,
+  0.234375
+ ],
+ "sbod|gpt-6-sol|least|raw|maj_wilson": [
+  55.3,
+  73.6
+ ],
+ "sbod|gpt-6-sol|least|prof|maj_wilson": [
+  58.3,
+  76.3
+ ],
+ "sbod|gpt-6-sol|least|kg|maj_wilson": [
+  66.8,
+  83.3
+ ],
+ "sbod|gpt-6-sol|least|raw->prof": [
+  5,
+  2,
+  0.453125,
+  1.0
+ ],
+ "sbod|gpt-6-sol|least|prof->kg": [
+  9,
+  1,
+  0.021484375,
+  0.150390625
+ ],
+ "sbod|gpt-6-sol|least|raw->kg": [
+  12,
+  1,
+  0.00341796875,
+  0.02734375
+ ],
+ "sbod|gpt-6-sol|least|raw|calls": 11.242,
+ "sbod|gpt-6-sol|native|kg|calls": 5.648,
+ "sbod|gpt-6-sol|least|kg|calls": 5.668,
+ "sbod|gpt-6-sol|least|prof|calls": 8.75,
+ "sbod|gpt-6-sol|native|raw|calls": 9.034,
+ "sbod|gpt-6-sol|native|prof|calls": 7.754,
+ "beaver|raw|avg_per_run": [
+  14.5,
+  13.25,
+  12.75,
+  13.25,
+  13.5
+ ],
+ "beaver|raw|avg_mean_sd": [
+  13.45,
+  0.6471089552772393
+ ],
+ "beaver|prof|avg_per_run": [
+  15.0,
+  13.0,
+  13.0,
+  14.25,
+  13.75
+ ],
+ "beaver|prof|avg_mean_sd": [
+  13.8,
+  0.8551315688243535
+ ],
+ "beaver|tk|avg_per_run": [
+  33.25,
+  34.0,
+  33.0,
+  33.25,
+  32.75
+ ],
+ "beaver|tk|avg_mean_sd": [
+  33.25,
+  0.46770717334674267
+ ],
+ "beaver|raw->prof|all|mcnemar_maj": [
+  6,
+  5,
+  1.0,
+  400
+ ],
+ "beaver|prof->kg|dw2|mcnemar_maj": [
+  2,
+  2,
+  1.0,
+  200
+ ],
+ "beaver|prof->tk|all|mcnemar_maj": [
+  82,
+  1,
+  1.737079286361358e-23,
+  400
+ ],
+ "beaver|prof->tkS|all3|mcnemar_maj": [
+  30,
+  1,
+  2.9802322387695312e-08,
+  300
+ ],
+ "beaver|prof->tk|dw_real|mcnemar_maj": [
+  4,
+  1,
+  0.375,
+  100
+ ],
+ "beaver|prof->tkS|dw_real|mcnemar_maj": [
+  4,
+  1,
+  0.375,
+  100
+ ],
+ "beaver|raw->prof|dw_real|mcnemar_maj": [
+  1,
+  2,
+  1.0,
+  100
+ ],
+ "beaver|prof|maj_wilson400": [
+  54,
+  [
+   10.5,
+   17.2
+  ]
+ ],
+ "beaver|prof|category_mean": {
+  "complex query": 7.313432835820896,
+  "domain-specific complex query": 10.534351145038167,
+  "domain-specific query": 64.57142857142857,
+  "real": 9.0
+ },
+ "beaver|tk|maj_wilson400": [
+  135,
+  [
+   29.3,
+   38.5
+  ]
+ ],
+ "beaver|tk|category_mean": {
+  "complex query": 30.0,
+  "domain-specific complex query": 38.16793893129771,
+  "domain-specific query": 85.14285714285714,
+  "real": 13.0
+ },
+ "beaver|prof|same300_mean": 11.333333333333334,
+ "beaver|tk|same300_mean": 32.00000000000001,
+ "beaver|tkS|same300_mean": 20.73333333333333,
+ "beaver|dw_real_nonempty_range": [
+  2,
+  8,
+  14
+ ],
+ "beaver|dw_real_nonempty_by_arm": {
+  "kg": [
+   2,
+   3,
+   3,
+   3,
+   4
+  ],
+  "tkS": [
+   4,
+   6,
+   6,
+   7,
+   7
+  ],
+  "prof": [
+   2,
+   2,
+   3,
+   3,
+   3
+  ],
+  "tk": [
+   6,
+   6,
+   7,
+   7,
+   8
+  ],
+  "raw": [
+   3,
+   4,
+   4,
+   4,
+   5
+  ]
+ }
+}

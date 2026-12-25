@@ -101,6 +101,21 @@ Scoring uses a port of BEAVER's official `compare_results` (field `official` in 
 Agent scripts accept `--workers N` (parallel questions), `--limit N` (smoke test) and `--retry RUN_DIR` (re-run only
 crashed jobs and merge in place).
 
+## Repeated runs
+
+GPT-6-Sol results in the paper are means over five runs per configuration. `repeat_runs.py` launches N runs of one
+configuration, each followed by crash retries; `analyze_repeats.py` computes per-run accuracies, majority-vote McNemar
+tests (Holm-corrected), per-question paired permutation tests with bootstrap CIs, and every GPT-6-Sol number quoted in
+the paper (`results/repeats_*.json`, `results/paper_numbers_6sol.json`):
+
+```
+python scripts/repeat_runs.py --n 5 --tag sbod -- scripts/agent_snails.py --model gpt-6-sol --dbs SBODemoUS
+python scripts/repeat_runs.py --n 5 --tag beaver -- scripts/agent_beaver.py --model gpt-6-sol --v26 --sets dw,nova,neutron,dw_real
+python scripts/repeat_runs.py --n 5 --tag usage -- scripts/agent_beaver.py --model gpt-6-sol --v26 --sets dw,nova,neutron,dw_real --arms tk,tkS
+python scripts/rescore_paper.py out/runs/snails-*
+python scripts/analyze_repeats.py [runs.json]   # run-dir lists default to the paper's runs
+```
+
 ## Citation
 
 ```bibtex
